@@ -5,12 +5,13 @@ import validator from 'gltf-validator'
 import { pack } from '../src/pack.js'
 
 const models = JSON.parse(await readFile('catalog.json'))
-assert.equal(new Set(models.map(m => m.id)).size, 1000)
-assert.equal(models.length, 1000)
+assert.equal(new Set(models.map(m => m.id)).size, models.length)
+assert.equal(models.length, 1001)
 assert.equal(models[0].id, 'bow-back')
-assert.equal(models.at(-1).id, 'umbrella')
-assert.equal(new Set(models.map(m => m.category)).size, 100)
-assert.equal(models.filter(m => m.animated).length, 65)
+assert.equal(models[999].id, 'umbrella')
+assert.equal(models[1000].id, 'dress-watch')
+assert.equal(new Set(models.map(m => m.category)).size, 101)
+assert.equal(models.filter(m => m.animated).length, 66)
 const hashes = new Map((await readFile('SHA256SUMS', 'utf8')).trim().split('\n').map(line => line.split('  ').reverse()))
 const checked = new Set()
 async function read(file) {

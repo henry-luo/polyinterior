@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path(sys.argv[1]).resolve()
 PACK = SOURCE / "asset/models/homer-interior"
 PREVIEWS = SOURCE / "interior/previews"
-COUNT = 1000
+COUNT = 1001
 models = json.loads((SOURCE / "interior/models.json").read_text())[:COUNT]
 if len({m["id"] for m in models}) != COUNT:
-    sys.exit("Expected 1,000 unique models")
+    sys.exit(f"Expected {COUNT:,} unique models")
 for folder in ("models", "previews", "shadows"):
     (ROOT / folder).mkdir(exist_ok=True)
 

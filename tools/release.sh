@@ -1,7 +1,8 @@
 #!/bin/sh
 # Run from the repository root. Keep the expansion out of the published site.
 set -eu
-name=polyinterior-v1.0.0
+name=polyinterior-v$(node -p "require('./package.json').version")
+expected=$(node -p "require('./catalog.json').length * 3")
 archive="$PWD/$name.tar.zst"
 work=$(mktemp -d "${TMPDIR:-/tmp}/polyinterior-release.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
@@ -13,7 +14,7 @@ done
 (
     cd "$work/$name"
     shasum -a 256 L*/*.glb > SHA256SUMS
-    test "$(wc -l < SHA256SUMS)" -eq 3000
+    test "$(wc -l < SHA256SUMS)" -eq "$expected"
 )
 # Group the three levels of each model to compress their identical textures together.
 (
