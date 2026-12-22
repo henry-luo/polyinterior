@@ -2,3 +2,4 @@ node_modules/
 exports/
 .DS_Store
 __pycache__/
+polyinterior-*.tar.zst*

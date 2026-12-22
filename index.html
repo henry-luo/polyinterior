@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse 1,000 MIT-licensed 3D interior objects. Inspect materials, play animations and download textured GLBs at three detail levels.">
+  <title>Polyinterior — 3D model library</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="M15 6c4.2.6 7 2.7 7 5.2 0 3-4.5 5.5-10 5.5S2 14.2 2 11.2C2 8.8 4.4 7 9 6M9 2.8 12.5 6 9 9.2" transform="translate(0 2)"/></symbol>
+  <symbol id="mesh" viewBox="0 0 24 24"><path d="M12 2 22 9l-4 11H6L2 9Zm0 0-5 13h10ZM2 9l5 6-1 5m16-11-5 6 1 5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="m7 4-5 16M12 4v16m5-16 5 16M6 4h12M4 8h16M3 13h18M1 20h22"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3m-4-10 3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22Zm4-4 2 2m1.5-5.5 2 2M13 5l2 2"/></symbol>
+  <symbol id="tri" viewBox="0 0 24 24"><path d="M12 3 22 20H2ZM7 11.5h10L12 20Z"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Polyinterior</a>
+  <label class="search">
+    <svg><use href="#search"/></svg>
+    <input type="search" id="query" placeholder="Search 1,000 models…" aria-label="Search models" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </label>
+  <nav>
+    <button id="saved" aria-label="Saved models" aria-pressed="false"><svg><use href="#save"/></svg><span>Saved</span><span id="saved-count"></span></button>
+    <a class="github" href="https://github.com/henry-luo/polyinterior" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section class="library" aria-label="Model library">
+    <div class="filters">
+      <h1>Library <span id="total" aria-live="polite"></span></h1>
+      <label class="select" id="category-wrap">
+        <span>All categories</span><svg><use href="#down"/></svg>
+        <select id="category" aria-label="Category"><option value="">All categories</option></select>
+      </label>
+      <button class="square" id="animated" aria-label="Animated only" title="Animated only" aria-pressed="false"><svg><use href="#play"/></svg></button>
+      <label class="square" title="Sort models">
+        <svg><use href="#sort"/></svg>
+        <select id="order" aria-label="Sort models">
+          <option value="featured">Featured first</option>
+          <option value="original">Catalog order</option>
+          <option value="alpha">Name (A–Z)</option>
+          <option value="small">Fewest triangles</option>
+        </select>
+      </label>
+    </div>
+    <div class="results">
+      <div id="cards"></div>
+      <div id="empty" hidden><p></p><button id="clear">Clear filters</button></div>
+      <noscript>Enable JavaScript to browse and download models.</noscript>
+    </div>
+  </section>
+  <section class="inspector" aria-label="Model inspector">
+    <div id="stage">
+      <img id="poster" alt="">
+      <canvas aria-label="3D model. Drag to rotate, scroll or pinch to zoom, right drag to pan."></canvas>
+      <div class="topline">
+        <label class="select" id="view-wrap">
+          <svg><use href="#cube"/></svg><span>Studio</span><svg><use href="#down"/></svg>
+          <select id="camera" aria-label="Camera angle">
+            <option value="studio">Studio</option><option value="front">Front</option>
+            <option value="side">Side</option><option value="top">Top</option>
+          </select>
+        </label>
+        <button class="square" id="expand-view" title="Expand viewer" aria-label="Expand viewer"><svg><use href="#expand"/></svg></button>
+        <button class="square" id="back" title="Back to library" aria-label="Back to library"><svg><use href="#close"/></svg></button>
+      </div>
+      <div id="status" role="status"></div>
+      <div class="toolbar" role="group" aria-label="View controls">
+        <button id="play-motion" hidden aria-pressed="false" aria-label="Play animation" title="Play animation"><svg><use href="#play"/></svg></button>
+        <button id="spin-model" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg><use href="#spin"/></svg></button>
+        <button id="wire" aria-pressed="false" aria-label="Wireframe" title="Wireframe"><svg><use href="#mesh"/></svg></button>
+        <button id="floor" aria-pressed="false" aria-label="Floor grid" title="Floor grid"><svg><use href="#grid"/></svg></button>
+        <button id="home" aria-label="Reset view" title="Reset view"><svg><use href="#reset"/></svg></button>
+      </div>
+    </div>
+    <article>
+      <div class="ident">
+        <span id="group"></span><span id="number"></span>
+        <button id="prev-model" aria-label="Previous model" title="Previous model (←)"><svg><use href="#next"/></svg></button>
+        <button id="next-model" aria-label="Next model" title="Next model (→)"><svg><use href="#next"/></svg></button>
+      </div>
+      <div class="heading">
+        <h2></h2>
+        <button id="copy" class="square" aria-label="Copy link" title="Copy link"><svg><use href="#share"/></svg></button>
+        <button id="bookmark" class="square" aria-label="Save model" title="Save model" aria-pressed="false"><svg><use href="#save"/></svg></button>
+      </div>
+      <div class="stats">
+        <span title="Width × height × depth"><svg><use href="#ruler"/></svg><span id="size"></span></span>
+        <span><svg><use href="#tri"/></svg><span id="triangles"></span></span>
+        <a href="https://github.com/henry-luo/polyinterior/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+      </div>
+      <div class="actions">
+        <label class="select" id="detail-wrap">
+          <span>Full detail · L0</span><svg><use href="#down"/></svg>
+          <select id="detail" aria-label="Detail level">
+            <option value="0">Full detail · L0</option>
+            <option value="1">Game · L1</option>
+            <option value="2">Mobile · L2</option>
+          </select>
+        </label>
+        <a id="get" download aria-disabled="true"><svg><use href="#download"/></svg>Download GLB <small></small></a>
+      </div>
+    </article>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+</body>
+</html>

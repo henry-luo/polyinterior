@@ -16,7 +16,7 @@ COUNT = 1000
 models = json.loads((SOURCE / "interior/models.json").read_text())[:COUNT]
 if len({m["id"] for m in models}) != COUNT:
     sys.exit("Expected 1,000 unique models")
-for folder in ("models", "previews"):
+for folder in ("models", "previews", "shadows"):
     (ROOT / folder).mkdir(exist_ok=True)
 
 checksums = {}
@@ -57,6 +57,7 @@ for m in models:
             textures.add(image["uri"])
         save("models/" + name, data)
         record["levels"].append({"triangles": level["triangle_count"], "bytes": len(data)})
+    save(f"shadows/{key}.png", (PREVIEWS / "contact" / f"{key}-floor.png").read_bytes())
     catalog.append(record)
 
 for name in sorted(textures):
