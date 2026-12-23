@@ -90,7 +90,7 @@ Choose full detail (L0), game (L1) or mobile (L2), then select **Download GLB**.
 
 ## Use the assets
 
-- [catalog.json](catalog.json) lists the first 1,001 entries of the Homer Interior inventory in order, starting with the [bow-back spindle chair](https://henry-luo.github.io/polyinterior/#bow-back) and ending with the [analog wristwatch with a leather strap](https://henry-luo.github.io/polyinterior/#dress-watch).
+- [catalog.json](catalog.json) lists the first 1,001 entries of the PolyWorld interior inventory in order, starting with the [bow-back spindle chair](https://henry-luo.github.io/polyinterior/#bow-back) and ending with the [analog wristwatch with a leather strap](https://henry-luo.github.io/polyinterior/#dress-watch).
 - GLBs use +Y up, +Z forward and the object's low point as the placement height. Raise wall and ceiling pieces to the desired elevation. The viewer reports width × height × depth in centimetres from the inventory bounds.
 - In this repository, `models/<id>.lod<level>.glb` files reference shared PNG maps in the same folder. Keep them together. The byte counts in the catalog describe those source GLBs. [SHA256SUMS](SHA256SUMS) covers the catalog, models, textures, thumbnails and studio shadows.
 - The [release archive](https://github.com/henry-luo/polyinterior/releases/latest) contains 3,003 standalone GLBs grouped by detail level. With Zstandard installed, unpack it with `zstd -dc polyinterior-v1.0.1.tar.zst | tar -xf -`. Allow about 6 GB for the extracted files.
@@ -121,8 +121,8 @@ npm run test:browser
 
 The build bundles [src/viewer.js](src/viewer.js) as `viewer.min.js`. The asset test checks the inventory and validates all standalone exports with the Khronos glTF Validator. The browser test exercises desktop and mobile layouts in headless Chrome. Set `BASE_URL` to test another deployment.
 
-Maintainers with a Homer checkout can regenerate the asset pack with `python3 tools/import.py /path/to/Homer` using Python 3 and cwebp. The import verifies the original GLB hashes, copies only the referenced maps, and extracts one three-quarter view from each studio sheet. Build the standalone archive with `./tools/release.sh` using Node.js, tar, shasum and zstd. Rebuild the README's animated previews and collection sheets in `docs/images/` with `node tools/gallery.mjs` after `npm ci`, using Chrome, img2webp and cwebp.
+Maintainers with a PolyWorld source checkout can regenerate the asset pack with `python3 tools/import.py /path/to/source` using Python 3 and cwebp. The import verifies the original GLB hashes, copies only the referenced maps, and extracts one three-quarter view from each studio sheet. Build the standalone archive with `./tools/release.sh` using Node.js, tar, shasum and zstd. Rebuild the README's animated previews and collection sheets in `docs/images/` with `node tools/gallery.mjs` after `npm ci`, using Chrome, img2webp and cwebp.
 
 ## Credits and license
 
-Henry Luo releases the original Homer Interior models, textures, renders and PolyInterior code under the [MIT License](LICENSE). Include the copyright and license notice when redistributing the assets. The models are original interpretations of real objects. Reference photographs and third-party product artwork are excluded. The viewer includes [three.js](https://threejs.org/) under its [MIT license](THREE-LICENSE.txt).
+Henry Luo releases the original PolyInterior models, textures, renders and code under the [MIT License](LICENSE). Include the copyright and license notice when redistributing the assets. The models are original interpretations of real objects. Reference photographs and third-party product artwork are excluded. The viewer includes [three.js](https://threejs.org/) under its [MIT license](THREE-LICENSE.txt).
