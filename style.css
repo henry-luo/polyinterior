@@ -66,6 +66,7 @@ h1{font-size:26px;font-weight:640;letter-spacing:-.9px;flex:1;white-space:nowrap
 #clear{margin-top:14px;color:var(--accent);font-weight:600}
 .inspector{position:relative;background:var(--paper)}
 #stage{flex:1;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 40%,#f7f6f3,#e4e1dc)}
+#stage.lit{background:radial-gradient(ellipse at 48% 46%,#6b645c,#37322d)}
 canvas,#poster{position:absolute;width:100%;height:100%;inset:0}
 canvas{cursor:grab;outline:none}
 canvas:active{cursor:grabbing}
@@ -83,6 +84,8 @@ canvas:active{cursor:grabbing}
 #status,.toolbar{bottom:23px;left:50%;transform:translateX(-50%);border-radius:13px}
 #status{padding:9px 15px;text-align:center;font-size:13px;width:max-content;max-width:85%}
 #status:empty,#toast:empty{display:none}
+#stage.loading #status{top:50%;bottom:auto;transform:translate(-50%,-50%);background:none;border:0;box-shadow:none;color:var(--muted);font-size:14px}
+#stage.lit.loading #status{color:#e6e0d7}
 .toolbar{padding:5px;gap:4px;box-shadow:0 2px 9px #332b1b0d}
 .toolbar button,.ident button{width:36px;height:36px;border-radius:8px}
 .toolbar svg{width:20px;height:20px}
@@ -90,6 +93,7 @@ canvas:active{cursor:grabbing}
 article{padding:20px var(--space) 30px;border-top:1px solid var(--rule)}
 .ident{gap:12px;font-size:11px;text-transform:uppercase;letter-spacing:1.25px;font-weight:650}
 .ident button{width:28px;height:28px}
+.heading #copy span{display:none}
 .ident button:disabled{opacity:.35;cursor:default}
 #prev-model{margin-left:auto;transform:rotate(180deg)}
 #number{color:var(--muted);font:12px ui-monospace,monospace;letter-spacing:.2px}
@@ -100,6 +104,12 @@ h2{font-size:clamp(25px,2.2vw,40px);letter-spacing:-.04em;line-height:1.12;font-
 .stats>span{gap:6px}
 .stats svg{width:16px}
 .stats a{text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+.finish{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:13px;color:var(--muted)}
+#swatches{display:flex;gap:7px}
+#swatches button{width:26px;height:26px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #00000029}
+#swatches button.glass{background:linear-gradient(135deg,#fffefa 0 38%,var(--swatch) 62%)}
+#swatches button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+#finish-name{color:var(--ink);font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #detail-wrap{min-width:0}
 #get{background:var(--accent);color:white;font-weight:600;border-radius:9px;gap:8px}
 nav #get{height:40px;padding:0 16px}
@@ -127,7 +137,7 @@ article #get{display:flex;width:100%;height:46px;margin-top:16px;font-size:14px}
 }
 @media(max-width:900px){
   #total,.stats a{display:none}
-  nav #get>span>span,#saved>span:first-of-type{display:none}
+  nav #get>span>span,#saved>span:first-of-type,#copy span{display:none}
   .filters h1{font-size:21px}
   .filters{padding:16px}
   #category-wrap{font-size:12px;gap:3px}
@@ -135,6 +145,7 @@ article #get{display:flex;width:100%;height:46px;margin-top:16px;font-size:14px}
 @media(max-height:740px){
   :root{--bar:62px}
   article #get{margin-top:12px}
+  .finish{margin-top:9px}
   article{padding-block:10px 16px}
   .toolbar{bottom:12px}
   .topline{top:12px}

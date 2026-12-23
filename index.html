@@ -22,6 +22,7 @@
   <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   <symbol id="spin" viewBox="0 0 24 24"><path d="M15 6c4.2.6 7 2.7 7 5.2 0 3-4.5 5.5-10 5.5S2 14.2 2 11.2C2 8.8 4.4 7 9 6M9 2.8 12.5 6 9 9.2" transform="translate(0 2)"/></symbol>
   <symbol id="mesh" viewBox="0 0 24 24"><path d="M12 2 22 9l-4 11H6L2 9Zm0 0-5 13h10ZM2 9l5 6-1 5m16-11-5 6 1 5"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 21h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v1.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5Z"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><path d="m7 4-5 16M12 4v16m5-16 5 16M6 4h12M4 8h16M3 13h18M1 20h22"/></symbol>
   <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></symbol>
   <symbol id="share" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3m-4-10 3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
@@ -41,6 +42,7 @@
   <nav>
     <button id="saved" aria-label="Saved models" aria-pressed="false"><svg><use href="#save"/></svg><span>Saved</span><span id="saved-count"></span></button>
     <a class="github" href="https://github.com/henry-luo/polyinterior" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
+    <button id="copy" aria-label="Share" title="Copy link to this model"><svg><use href="#share"/></svg><span>Share</span></button>
     <a id="get" download aria-disabled="true" title="Download the selected detail level as GLB"><svg><use href="#download"/></svg><span>Download <span>GLB</span></span><small></small></a>
   </nav>
 </header>
@@ -71,7 +73,7 @@
   </section>
   <section class="inspector" aria-label="Model inspector">
     <div id="stage">
-      <img id="poster" alt="">
+      <img id="poster" alt="" hidden>
       <canvas aria-label="3D model. Drag to rotate, scroll or pinch to zoom, right drag to pan."></canvas>
       <div class="topline">
         <div class="views">
@@ -97,6 +99,7 @@
       <div id="status" role="status"></div>
       <div class="toolbar" role="group" aria-label="View controls">
         <button id="play-motion" hidden aria-pressed="false" aria-label="Play animation" title="Play animation"><svg><use href="#play"/></svg></button>
+        <button id="light" hidden aria-pressed="false" aria-label="Turn light on" title="Turn light on"><svg><use href="#bulb"/></svg></button>
         <button id="spin-model" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg><use href="#spin"/></svg></button>
         <button id="wire" aria-pressed="false" aria-label="Wireframe" title="Wireframe"><svg><use href="#mesh"/></svg></button>
         <button id="floor" aria-pressed="false" aria-label="Floor grid" title="Floor grid"><svg><use href="#grid"/></svg></button>
@@ -111,13 +114,17 @@
       </div>
       <div class="heading">
         <h2></h2>
-        <button id="copy" class="square" aria-label="Copy link" title="Copy link"><svg><use href="#share"/></svg></button>
         <button id="bookmark" class="square" aria-label="Save model" title="Save model" aria-pressed="false"><svg><use href="#save"/></svg></button>
       </div>
       <div class="stats">
         <span title="Width × height × depth"><svg><use href="#ruler"/></svg><span id="size"></span></span>
         <span><svg><use href="#tri"/></svg><span id="triangles"></span></span>
         <a href="https://github.com/henry-luo/polyinterior/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+      </div>
+      <div class="finish">
+        <span>Finish</span>
+        <div id="swatches" role="group" aria-label="Finish"></div>
+        <strong id="finish-name"></strong>
       </div>
     </article>
   </section>

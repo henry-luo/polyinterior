@@ -1,8 +1,10 @@
 # PolyInterior
 
+[![npm install polyinterior](https://img.shields.io/npm/v/polyinterior?logo=npm&label=npm%20install%20polyinterior&color=cb3837)](https://www.npmjs.com/package/polyinterior)
+
 [**Open the 3D library**](https://henry-luo.github.io/polyinterior/) · [Download the collection](https://github.com/henry-luo/polyinterior/releases/latest) · [MIT license](LICENSE)
 
-Explore 1,001 interior objects in 101 categories, from furniture and lighting to musical instruments and writing tools. Each has three levels of detail and a physical scale in metres. 66 objects include an animation.
+Explore 1,001 interior objects in 101 categories, from furniture and lighting to musical instruments and writing tools. Each has three levels of detail, three finishes and a physical scale in metres. 66 objects include an animation.
 
 <p>
 <a href="https://henry-luo.github.io/polyinterior/#chesterfield"><img src="previews/chesterfield.webp" alt="Chesterfield sofa" title="Chesterfield sofa" width="24%"></a>
@@ -84,27 +86,63 @@ Our first batch included 1,000 objects. We’ll release the next batch of 1,000 
 
 Search by name, category, ID, or catalog number such as `#0453`. The opening grid features a selection from across the collection. Use the sort menu to switch to catalog order. The play filter shows animated models. Bookmarks stay in the current browser.
 
-Drag to orbit, scroll or pinch to zoom, and right-drag or use two fingers to pan. Choose a camera angle or use the toolbar to play an animation, turn on auto-rotation, inspect the wireframe, toggle the floor grid or reset the view. The arrow keys step through results. Press `/` to search or `Esc` to leave the expanded view.
+Drag to orbit, scroll or pinch to zoom, and right-drag or use two fingers to pan. Choose a camera angle or use the toolbar to play an animation, turn on auto-rotation, inspect the wireframe, toggle the floor grid or reset the view. The 55 lamps, candles and lanterns also have a light switch. Turned on, their shades glow, each bulb lights the floor or wall around it, and the studio dims. The switch stays on as you move between lamps. The arrow keys step through results. Press `/` to search or `Esc` to leave the expanded view.
 
-Choose full detail (L0), game (L1) or mobile (L2) from the menu above the model, then select **Download GLB** at the top right. On a phone, the button sits below the model. The file includes the model's default materials, textures and any animation. The link button copies a URL for that object and level, such as [the game version of the gramophone](https://henry-luo.github.io/polyinterior/#gramophone/1).
+Every object comes in three finishes. Pick one with the swatches under its name, such as birch, walnut or ebonised oak for the bow-back chair. Choose full detail (L0), game (L1) or mobile (L2) from the menu above the model, then select **Download GLB** at the top right. On a phone, the button sits below the model. The file includes the chosen finish, its textures and any animation. **Share** at the top, or beside the bookmark on a phone, copies a URL for that object, level and finish, such as [the gramophone in walnut at game detail](https://henry-luo.github.io/polyinterior/#gramophone/1/walnut).
 
 ## Use the assets
 
-- [catalog.json](catalog.json) lists the first 1,001 entries of the PolyWorld interior inventory in order, starting with the [bow-back spindle chair](https://henry-luo.github.io/polyinterior/#bow-back) and ending with the [analog wristwatch with a leather strap](https://henry-luo.github.io/polyinterior/#dress-watch).
+- [catalog.json](catalog.json) lists the first 1,001 entries of the PolyWorld interior inventory in order, starting with the [bow-back spindle chair](https://henry-luo.github.io/polyinterior/#bow-back) and ending with the [analog wristwatch with a leather strap](https://henry-luo.github.io/polyinterior/#dress-watch). Each entry names its three finishes.
+- [finishes.json](finishes.json) defines the 141 finishes: colour, metalness, roughness, surface maps and glass transmission. Each GLB is stored in the entry's first finish. The material named after that finish is the one the other two finishes replace.
+- [lighting.json](lighting.json) describes the 55 objects that give light: which materials glow, the colour temperature, the light output, and each bulb or flame position in millimetres. Spot lights also give a direction and beam angle. The four hanging lanterns place their lights in the swinging `pivot` node so the light moves with them.
 - GLBs use +Y up, +Z forward and the object's low point as the placement height. Raise wall and ceiling pieces to the desired elevation. The viewer reports width × height × depth in centimetres from the inventory bounds.
-- In this repository, `models/<id>.lod<level>.glb` files reference shared PNG maps in the same folder. Keep them together. The byte counts in the catalog describe those source GLBs. [SHA256SUMS](SHA256SUMS) covers the catalog, models, textures, thumbnails and studio shadows.
-- The [release archive](https://github.com/henry-luo/polyinterior/releases/latest) contains 3,003 standalone GLBs grouped by detail level. With Zstandard installed, unpack it with `zstd -dc polyinterior-v1.0.1.tar.zst | tar -xf -`. Allow about 6 GB for the extracted files.
+- In this repository, `models/<id>.lod<level>.glb` files reference shared PNG maps in the same folder. Keep them together. The byte counts in the catalog describe those source GLBs. [SHA256SUMS](SHA256SUMS) covers the catalog, finishes, lamp settings, models, textures, thumbnails and studio shadows.
+- The [release archive](https://github.com/henry-luo/polyinterior/releases/latest) contains 3,003 standalone GLBs grouped by detail level, each in its first finish. With Zstandard installed, unpack it with `zstd -dc polyinterior-v1.0.1.tar.zst | tar -xf -`. Allow about 6 GB for the extracted files.
 
-To embed the textures locally, run the exporter from the project folder with Node.js 22 or later. It requires no installed packages. It writes to `exports/` by default.
+To embed the textures locally, run the exporter from the project folder with Node.js 22 or later. It requires no installed packages. It writes to `exports/` by default. Add a finish ID or a position from 0 to 2 to export another finish.
 
 ```sh
 node tools/export.mjs bow-back 0
+node tools/export.mjs bow-back 0 exports walnut
 node tools/export.mjs all 2 exports/mobile
+```
+
+## Command line
+
+The [npm package](https://www.npmjs.com/package/polyinterior) adds a `polyinterior` command. It searches the catalog, exports standalone GLBs in any finish and runs the viewer on your computer. You need Node.js 22 or later. The package holds the viewer and the catalog, about 1 MB unpacked. Models, textures and previews download from this repository when you open or export them.
+
+```bash
+npm install -g polyinterior
+polyinterior query sofa                                  # search IDs, names, categories and numbers
+polyinterior info chesterfield                           # size, triangles per level and finishes
+polyinterior export gramophone --level 1 --finish walnut # writes gramophone-walnut.lod1.glb
+polyinterior ui bow-back                                 # the viewer at http://localhost:8080/#bow-back
+```
+
+To run a command without installing, use `npx polyinterior`.
+
+| Command | What it does |
+|---|---|
+| `list` | Lists all 1,001 models in catalog order. Narrow the list with `--category` or `--animated`. Print `--json` or `--ids`. |
+| `query <words>` | Finds models whose ID, name, category or catalog number, such as `#0453`, contains every word. |
+| `info <id>` | Shows the size in centimetres, triangles per level, the three finishes and a link to the online viewer. |
+| `categories` | Lists the 101 categories with their model counts. |
+| `export <id>...` | Writes standalone GLBs with embedded textures. Choose `--level` 0 to 2 and `--finish` by ID or position. `all` exports the whole catalog. `-o` names a folder, or a file for one model. |
+| `ui [id]` | Serves the viewer on `localhost` and opens it in your browser. Add `--level` and `--finish` to open a model that way, or `--no-open` to only print the address. |
+
+Each package release reads the models tagged with its version, so its catalog and models always agree. To use a mirror or a local clone instead, pass `--assets <url or folder>` or set `POLYINTERIOR_ASSETS`. In Node, the same features are available as functions:
+
+```js
+import { query, exportGLB } from 'polyinterior'
+
+const [sofa] = query('chesterfield')
+const { name, bytes } = await exportGLB(sofa.id, { level: 1, finish: 'saddle' })
+// name is chesterfield-saddle.lod1.glb; bytes is a standalone GLB
 ```
 
 ## Run the viewer locally
 
-Serve this folder over HTTP and open [localhost:8000](http://localhost:8000/). The site includes its browser dependencies. The interactive viewer needs WebGL 2. Downloads also work with static previews when WebGL is unavailable.
+Run `polyinterior ui`, or serve this folder over HTTP and open [localhost:8000](http://localhost:8000/). From a clone, the viewer reads the models in this folder. The site includes its browser dependencies. The interactive viewer needs WebGL 2. Downloads also work with static previews when WebGL is unavailable.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -116,13 +154,14 @@ For development, run the following in a second terminal with Node.js and Chrome 
 npm ci
 npm run build
 npm test
+npm run test:cli
 npm run test:browser
 ```
 
-The build bundles [src/viewer.js](src/viewer.js) as `viewer.min.js`. The asset test checks the inventory and validates all standalone exports with the Khronos glTF Validator. The browser test exercises desktop and mobile layouts in headless Chrome. Set `BASE_URL` to test another deployment.
+The build bundles [src/viewer.js](src/viewer.js) as `viewer.min.js`. The asset test checks the inventory and validates all standalone exports with the Khronos glTF Validator. The command-line test checks search, export and the viewer server; add `-- --remote` to also download a model from the release tag. The browser test exercises desktop and mobile layouts in headless Chrome. Set `BASE_URL` to test another deployment.
 
 Maintainers with a PolyWorld source checkout can regenerate the asset pack with `python3 tools/import.py /path/to/source` using Python 3 and cwebp. The import verifies the original GLB hashes, copies only the referenced maps, and extracts one three-quarter view from each studio sheet. Build the standalone archive with `./tools/release.sh` using Node.js, tar, shasum and zstd. Rebuild the README's animated previews and collection sheets in `docs/images/` with `node tools/gallery.mjs` after `npm ci`, using Chrome, img2webp and cwebp.
 
 ## Credits and license
 
-Henry Luo releases the original PolyInterior models, textures, renders and code under the [MIT License](LICENSE). Include the copyright and license notice when redistributing the assets. The models are original interpretations of real objects. Reference photographs and third-party product artwork are excluded. The viewer includes [three.js](https://threejs.org/) under its [MIT license](THREE-LICENSE.txt).
+The original PolyInterior models, textures, renders and code are released under the [MIT License](LICENSE). Include the copyright and license notice when redistributing the assets. The models are original interpretations of real objects. Reference photographs and third-party product artwork are excluded. The viewer includes [three.js](https://threejs.org/) under its [MIT license](THREE-LICENSE.txt).

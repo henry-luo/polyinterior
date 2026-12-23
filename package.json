@@ -1,12 +1,66 @@
 {
   "name": "polyinterior",
-  "version": "1.0.1",
+  "version": "1.1.0",
+  "description": "1,001 furniture and household 3D models with three levels of detail and three finishes: a browser viewer, and a command line that searches the catalog and exports standalone GLBs. Models download on demand from GitHub.",
+  "keywords": [
+    "3d",
+    "models",
+    "furniture",
+    "interior",
+    "household",
+    "three.js",
+    "gltf",
+    "glb",
+    "pbr",
+    "lod",
+    "game-assets",
+    "cli"
+  ],
   "type": "module",
-  "private": true,
   "license": "MIT",
+  "homepage": "https://henry-luo.github.io/polyinterior/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/henry-luo/polyinterior.git"
+  },
+  "bugs": {
+    "url": "https://github.com/henry-luo/polyinterior/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "polyinterior": "bin/polyinterior.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./pack": "./src/pack.js",
+    "./catalog.json": "./catalog.json",
+    "./finishes.json": "./finishes.json",
+    "./package.json": "./package.json",
+    "./lighting.json": "./lighting.json"
+  },
+  "files": [
+    "bin/",
+    "src/index.js",
+    "src/app.js",
+    "src/pack.js",
+    "src/node/",
+    "index.html",
+    "style.css",
+    "mark.svg",
+    "viewer.min.js",
+    "catalog.json",
+    "finishes.json",
+    "lighting.json",
+    "THREE-LICENSE.txt"
+  ],
   "scripts": {
+    "start": "node bin/polyinterior.js ui",
     "build": "esbuild src/viewer.js --bundle --minify --format=esm --target=es2020 --outfile=viewer.min.js --banner:js='/*! Includes three.js, MIT license in THREE-LICENSE.txt */'",
     "test": "node tests/assets.mjs",
+    "test:cli": "node tests/cli.mjs",
     "test:browser": "node tests/browser.mjs"
   },
   "devDependencies": {

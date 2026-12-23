@@ -1,0 +1,1147 @@
+{
+ "amberstone": {
+  "title": "Honey",
+  "color": "#d5ac71",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "inkrock",
+  "transmission": 0
+ },
+ "andean": {
+  "title": "Andean blue",
+  "color": "#ffffff",
+  "swatch": "#348aaf",
+  "metalness": 0,
+  "roughness": 0.89,
+  "surface": "andean",
+  "transmission": 0
+ },
+ "birch": {
+  "title": "Birch",
+  "color": "#eac695",
+  "metalness": 0,
+  "roughness": 0.49,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "blackcoat": {
+  "title": "Charcoal",
+  "color": "#282a30",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "bluebrocade": {
+  "title": "Blue silk",
+  "color": "#647989",
+  "metalness": 0.07,
+  "roughness": 0.6,
+  "surface": "damask",
+  "transmission": 0
+ },
+ "bluecard": {
+  "title": "Blue card",
+  "color": "#61839b",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "blueknit": {
+  "title": "Ocean wool",
+  "color": "#375075",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "ribknit",
+  "transmission": 0
+ },
+ "bookhide": {
+  "title": "Black leather",
+  "color": "#332f34",
+  "metalness": 0,
+  "roughness": 0.58,
+  "surface": "hide",
+  "transmission": 0
+ },
+ "brasswork": {
+  "title": "Brass",
+  "color": "#d6a154",
+  "metalness": 0.97,
+  "roughness": 0.33,
+  "surface": "satin",
+  "transmission": 0
+ },
+ "bronze": {
+  "title": "Old bronze",
+  "color": "#c08b4c",
+  "metalness": 0.82,
+  "roughness": 0.52,
+  "surface": "oxide",
+  "transmission": 0
+ },
+ "brownink": {
+  "title": "Brown black",
+  "color": "#342722",
+  "metalness": 0,
+  "roughness": 0.75,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "buff": {
+  "title": "Buff clay",
+  "color": "#eac491",
+  "metalness": 0,
+  "roughness": 0.74,
+  "surface": "earthen",
+  "transmission": 0
+ },
+ "burgundy": {
+  "title": "Burgundy",
+  "color": "#712927",
+  "metalness": 0,
+  "roughness": 0.39,
+  "surface": "calfskin",
+  "transmission": 0
+ },
+ "cane": {
+  "title": "Dark cane",
+  "color": "#996035",
+  "metalness": 0,
+  "roughness": 0.8,
+  "surface": "splint",
+  "transmission": 0
+ },
+ "castgrey": {
+  "title": "Grey plaster",
+  "color": "#a7a7a1",
+  "metalness": 0,
+  "roughness": 0.95,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "chalk": {
+  "title": "White oak",
+  "color": "#fffaf1",
+  "metalness": 0,
+  "roughness": 0.49,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "chalkjersey": {
+  "title": "Chalk",
+  "color": "#f5efe6",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "jersey",
+  "transmission": 0
+ },
+ "chrome": {
+  "title": "Nickel",
+  "color": "#e3e5e6",
+  "metalness": 0.97,
+  "roughness": 0.33,
+  "surface": "satin",
+  "transmission": 0
+ },
+ "clayburn": {
+  "title": "Terracotta",
+  "color": "#ce8458",
+  "metalness": 0,
+  "roughness": 0.74,
+  "surface": "earthen",
+  "transmission": 0
+ },
+ "claycoat": {
+  "title": "Sienna",
+  "color": "#d5562e",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "claymodel": {
+  "title": "Terracotta",
+  "color": "#c88565",
+  "metalness": 0,
+  "roughness": 0.95,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "clear": {
+  "title": "Clear glass",
+  "color": "#ebf5f6",
+  "metalness": 0,
+  "roughness": 0.13,
+  "surface": "lens",
+  "transmission": 0.94
+ },
+ "cobalt": {
+  "title": "Ocean blue",
+  "color": "#2586ae",
+  "metalness": 0.025,
+  "roughness": 0.69,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "cochineal": {
+  "title": "Cochineal",
+  "color": "#ffffff",
+  "swatch": "#982437",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "cochineal",
+  "transmission": 0
+ },
+ "cognac": {
+  "title": "Cognac",
+  "color": "#964825",
+  "metalness": 0,
+  "roughness": 0.39,
+  "surface": "calfskin",
+  "transmission": 0
+ },
+ "copperwork": {
+  "title": "Copper",
+  "color": "#df8f6b",
+  "metalness": 0.97,
+  "roughness": 0.33,
+  "surface": "satin",
+  "transmission": 0
+ },
+ "cord": {
+  "title": "Teal cotton",
+  "color": "#498a85",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "twist",
+  "transmission": 0
+ },
+ "cork": {
+  "title": "Cork",
+  "color": "#c8864b",
+  "metalness": 0,
+  "roughness": 0.89,
+  "surface": "granule",
+  "transmission": 0
+ },
+ "cremeknit": {
+  "title": "Cream wool",
+  "color": "#f4e1bc",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "ribknit",
+  "transmission": 0
+ },
+ "darkdenim": {
+  "title": "Raw denim",
+  "color": "#182835",
+  "metalness": 0,
+  "roughness": 0.89,
+  "surface": "denim",
+  "transmission": 0
+ },
+ "denim": {
+  "title": "Indigo",
+  "color": "#30547d",
+  "metalness": 0,
+  "roughness": 0.89,
+  "surface": "denim",
+  "transmission": 0
+ },
+ "duan": {
+  "title": "Plum stone",
+  "color": "#70535b",
+  "metalness": 0,
+  "roughness": 0.47,
+  "surface": "inkrock",
+  "transmission": 0
+ },
+ "enamel": {
+  "title": "Jewel red",
+  "color": "#ffffff",
+  "swatch": "#9f1916",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "enamel",
+  "transmission": 0
+ },
+ "fadeddenim": {
+  "title": "Stonewash",
+  "color": "#7899ba",
+  "metalness": 0,
+  "roughness": 0.89,
+  "surface": "denim",
+  "transmission": 0
+ },
+ "fjord": {
+  "title": "Blue twill",
+  "color": "#366981",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "flax": {
+  "title": "Oat linen",
+  "color": "#e2cbb1",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "floss": {
+  "title": "Red cotton",
+  "color": "#c44935",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "twist",
+  "transmission": 0
+ },
+ "frost": {
+  "title": "Cool opal",
+  "color": "#e1f0ff",
+  "metalness": 0,
+  "roughness": 0.13,
+  "surface": "lens",
+  "transmission": 0
+ },
+ "frostware": {
+  "title": "Ivory glaze",
+  "color": "#fcf7ee",
+  "metalness": 0,
+  "roughness": 0.24,
+  "surface": "ceramic",
+  "transmission": 0
+ },
+ "glasswork": {
+  "title": "Mosaic",
+  "color": "#ffffff",
+  "swatch": "#167ea5",
+  "metalness": 0,
+  "roughness": 0.28,
+  "surface": "glasswork",
+  "transmission": 0
+ },
+ "grape": {
+  "title": "Violet",
+  "color": "#6e589f",
+  "metalness": 0.025,
+  "roughness": 0.69,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "graphite": {
+  "title": "Graphite wool",
+  "color": "#54535b",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "grip": {
+  "title": "Graphite rubber",
+  "color": "#303238",
+  "metalness": 0.025,
+  "roughness": 0.69,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "guava": {
+  "title": "Coral",
+  "color": "#e65349",
+  "metalness": 0.025,
+  "roughness": 0.69,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "hide": {
+  "title": "Ink leather",
+  "color": "#332f34",
+  "metalness": 0,
+  "roughness": 0.51,
+  "surface": "hide",
+  "transmission": 0
+ },
+ "honey": {
+  "title": "Banana fibre",
+  "color": "#ba8852",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "ibamboo": {
+  "title": "Bamboo",
+  "color": "#e4bd74",
+  "metalness": 0,
+  "roughness": 0.39,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "ibasalt": {
+  "title": "Basalt",
+  "color": "#535050",
+  "metalness": 0,
+  "roughness": 0.95,
+  "surface": "volcanic",
+  "transmission": 0
+ },
+ "iceladon": {
+  "title": "Celadon",
+  "color": "#96c1a9",
+  "metalness": 0,
+  "roughness": 0.29,
+  "surface": "glaze",
+  "transmission": 0
+ },
+ "ielm": {
+  "title": "Honey elm",
+  "color": "#b76b34",
+  "metalness": 0,
+  "roughness": 0.39,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "iindigo": {
+  "title": "Indigo",
+  "color": "#ffffff",
+  "swatch": "#1b355e",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "iindigo",
+  "transmission": 0
+ },
+ "indigoink": {
+  "title": "Blue black",
+  "color": "#192636",
+  "metalness": 0,
+  "roughness": 0.75,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "ink": {
+  "title": "Ebonised oak",
+  "color": "#372927",
+  "metalness": 0,
+  "roughness": 0.49,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "ipumice": {
+  "title": "Pumice",
+  "color": "#cdb295",
+  "metalness": 0,
+  "roughness": 0.95,
+  "surface": "volcanic",
+  "transmission": 0
+ },
+ "ironwork": {
+  "title": "Wrought iron",
+  "color": "#454344",
+  "metalness": 0.82,
+  "roughness": 0.52,
+  "surface": "oxide",
+  "transmission": 0
+ },
+ "irush": {
+  "title": "Rush",
+  "color": "#c49251",
+  "metalness": 0,
+  "roughness": 0.8,
+  "surface": "splint",
+  "transmission": 0
+ },
+ "iscoria": {
+  "title": "Red scoria",
+  "color": "#995847",
+  "metalness": 0,
+  "roughness": 0.95,
+  "surface": "volcanic",
+  "transmission": 0
+ },
+ "ivorycard": {
+  "title": "Ivory card",
+  "color": "#fff9df",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "jadeflower": {
+  "title": "Jade",
+  "color": "#ffffff",
+  "swatch": "#144846",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "jadeflower",
+  "transmission": 0
+ },
+ "jadeite": {
+  "title": "Pale jade",
+  "color": "#83a987",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "inkrock",
+  "transmission": 0
+ },
+ "knitcream": {
+  "title": "Biscuit",
+  "color": "#ffe9c8",
+  "metalness": 0,
+  "roughness": 0.96,
+  "surface": "knit",
+  "transmission": 0
+ },
+ "knitgreen": {
+  "title": "Moss",
+  "color": "#546954",
+  "metalness": 0,
+  "roughness": 0.96,
+  "surface": "knit",
+  "transmission": 0
+ },
+ "knitred": {
+  "title": "Persimmon",
+  "color": "#c85937",
+  "metalness": 0,
+  "roughness": 0.96,
+  "surface": "knit",
+  "transmission": 0
+ },
+ "kraft": {
+  "title": "Kraft card",
+  "color": "#d0a273",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "lagoon": {
+  "title": "Petrol glaze",
+  "color": "#325f78",
+  "metalness": 0,
+  "roughness": 0.22,
+  "surface": "glaze",
+  "transmission": 0
+ },
+ "lapis": {
+  "title": "Lapis",
+  "color": "#ffffff",
+  "swatch": "#17447c",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "lapis",
+  "transmission": 0
+ },
+ "linen": {
+  "title": "Cotton white",
+  "color": "#fff7ea",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "lotus": {
+  "title": "Cobalt",
+  "color": "#ffffff",
+  "swatch": "#1b4085",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "lotus",
+  "transmission": 0
+ },
+ "mahogany": {
+  "title": "Mahogany",
+  "color": "#763d2c",
+  "metalness": 0,
+  "roughness": 0.36,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "marble": {
+  "title": "White marble",
+  "color": "#fff9eb",
+  "metalness": 0,
+  "roughness": 0.36,
+  "surface": "veins",
+  "transmission": 0
+ },
+ "milk": {
+  "title": "Warm opal",
+  "color": "#fff3d8",
+  "metalness": 0,
+  "roughness": 0.13,
+  "surface": "lens",
+  "transmission": 0
+ },
+ "mint": {
+  "title": "Mint",
+  "color": "#95c7bf",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "mist": {
+  "title": "Porcelain white",
+  "color": "#faf9f3",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "mistcloth": {
+  "title": "Pearl grey",
+  "color": "#c9c9c3",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "mosshide": {
+  "title": "Green leather",
+  "color": "#2d5140",
+  "metalness": 0,
+  "roughness": 0.44,
+  "surface": "hide",
+  "transmission": 0
+ },
+ "mudcloth": {
+  "title": "Charcoal",
+  "color": "#ffffff",
+  "swatch": "#292423",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "mudcloth",
+  "transmission": 0
+ },
+ "nacre": {
+  "title": "Shell inlay",
+  "color": "#ffffff",
+  "swatch": "#d0c9ba",
+  "metalness": 0,
+  "roughness": 0.32,
+  "surface": "nacre",
+  "transmission": 0
+ },
+ "navyjersey": {
+  "title": "Navy",
+  "color": "#263353",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "jersey",
+  "transmission": 0
+ },
+ "oakroot": {
+  "title": "Dark oak",
+  "color": "#795338",
+  "metalness": 0,
+  "roughness": 0.36,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "ochre": {
+  "title": "Saffron",
+  "color": "#f0b62c",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "ochrecloth": {
+  "title": "Amber",
+  "color": "#df9830",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "ochreprint": {
+  "title": "Ochre",
+  "color": "#ffffff",
+  "swatch": "#a66625",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "ochreprint",
+  "transmission": 0
+ },
+ "palm": {
+  "title": "Pale palm",
+  "color": "#ebca91",
+  "metalness": 0,
+  "roughness": 0.8,
+  "surface": "splint",
+  "transmission": 0
+ },
+ "patina": {
+  "title": "Verdigris",
+  "color": "#518575",
+  "metalness": 0.55,
+  "roughness": 0.66,
+  "surface": "oxide",
+  "transmission": 0
+ },
+ "peach": {
+  "title": "Peach opal",
+  "color": "#ffbe92",
+  "metalness": 0,
+  "roughness": 0.13,
+  "surface": "lens",
+  "transmission": 0
+ },
+ "peachpaper": {
+  "title": "Peach",
+  "color": "#f4d4be",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "mulberry",
+  "transmission": 0
+ },
+ "peony": {
+  "title": "Iron red",
+  "color": "#ffffff",
+  "swatch": "#9c271c",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "peony",
+  "transmission": 0
+ },
+ "pewter": {
+  "title": "Pewter",
+  "color": "#aeab9f",
+  "metalness": 0.82,
+  "roughness": 0.52,
+  "surface": "oxide",
+  "transmission": 0
+ },
+ "pinecloth": {
+  "title": "Spruce",
+  "color": "#427066",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "pinepaint": {
+  "title": "Evergreen",
+  "color": "#344d4b",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "plaster": {
+  "title": "White plaster",
+  "color": "#fffef9",
+  "metalness": 0,
+  "roughness": 0.95,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "puebla": {
+  "title": "Puebla blue",
+  "color": "#ffffff",
+  "swatch": "#293580",
+  "metalness": 0,
+  "roughness": 0.25,
+  "surface": "puebla",
+  "transmission": 0
+ },
+ "quiltblue": {
+  "title": "Glacier",
+  "color": "#75a1ab",
+  "metalness": 0,
+  "roughness": 0.92,
+  "surface": "stitched",
+  "transmission": 0
+ },
+ "quiltcream": {
+  "title": "Cream",
+  "color": "#ffeacb",
+  "metalness": 0,
+  "roughness": 0.92,
+  "surface": "stitched",
+  "transmission": 0
+ },
+ "quiltpink": {
+  "title": "Rose",
+  "color": "#d28876",
+  "metalness": 0,
+  "roughness": 0.92,
+  "surface": "stitched",
+  "transmission": 0
+ },
+ "raffia": {
+  "title": "Straw",
+  "color": "#dea357",
+  "metalness": 0,
+  "roughness": 0.84,
+  "surface": "twist",
+  "transmission": 0
+ },
+ "raven": {
+  "title": "Espresso",
+  "color": "#332826",
+  "metalness": 0,
+  "roughness": 0.39,
+  "surface": "calfskin",
+  "transmission": 0
+ },
+ "redknit": {
+  "title": "Paprika wool",
+  "color": "#ad4733",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "ribknit",
+  "transmission": 0
+ },
+ "redprint": {
+  "title": "Brick",
+  "color": "#ffffff",
+  "swatch": "#974229",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "redprint",
+  "transmission": 0
+ },
+ "redware": {
+  "title": "Red clay",
+  "color": "#bf6741",
+  "metalness": 0,
+  "roughness": 0.74,
+  "surface": "earthen",
+  "transmission": 0
+ },
+ "rosecoat": {
+  "title": "Blush",
+  "color": "#d99286",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "rugblue": {
+  "title": "Teal",
+  "color": "#54a3ba",
+  "metalness": 0,
+  "roughness": 0.92,
+  "surface": "kilim",
+  "transmission": 0
+ },
+ "rugred": {
+  "title": "Madder",
+  "color": "#dd6846",
+  "metalness": 0,
+  "roughness": 0.92,
+  "surface": "kilim",
+  "transmission": 0
+ },
+ "rugsand": {
+  "title": "Ochre",
+  "color": "#eabb7a",
+  "metalness": 0,
+  "roughness": 0.92,
+  "surface": "kilim",
+  "transmission": 0
+ },
+ "rustbrocade": {
+  "title": "Ochre silk",
+  "color": "#b07e59",
+  "metalness": 0.07,
+  "roughness": 0.6,
+  "surface": "damask",
+  "transmission": 0
+ },
+ "rustcloth": {
+  "title": "Paprika",
+  "color": "#e57840",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "saddle": {
+  "title": "Saddle leather",
+  "color": "#ae5c34",
+  "metalness": 0,
+  "roughness": 0.51,
+  "surface": "hide",
+  "transmission": 0
+ },
+ "safflower": {
+  "title": "Amber",
+  "color": "#ffffff",
+  "swatch": "#ea8c24",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "safflower",
+  "transmission": 0
+ },
+ "sagebrocade": {
+  "title": "Sage silk",
+  "color": "#b3b09a",
+  "metalness": 0.07,
+  "roughness": 0.6,
+  "surface": "damask",
+  "transmission": 0
+ },
+ "sagejersey": {
+  "title": "Sage",
+  "color": "#77a799",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "jersey",
+  "transmission": 0
+ },
+ "sagewood": {
+  "title": "Sage stain",
+  "color": "#899784",
+  "metalness": 0,
+  "roughness": 0.49,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "sandstone": {
+  "title": "Biscuit",
+  "color": "#efcdb2",
+  "metalness": 0,
+  "roughness": 0.24,
+  "surface": "ceramic",
+  "transmission": 0
+ },
+ "sea": {
+  "title": "Sea glass",
+  "color": "#81cfc9",
+  "metalness": 0,
+  "roughness": 0.13,
+  "surface": "lens",
+  "transmission": 0.82
+ },
+ "sealstone": {
+  "title": "Russet",
+  "color": "#c47a50",
+  "metalness": 0,
+  "roughness": 0.27,
+  "surface": "inkrock",
+  "transmission": 0
+ },
+ "she": {
+  "title": "Graphite stone",
+  "color": "#3d4243",
+  "metalness": 0,
+  "roughness": 0.47,
+  "surface": "inkrock",
+  "transmission": 0
+ },
+ "skyshirt": {
+  "title": "Sky blue",
+  "color": "#93b4dc",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "jersey",
+  "transmission": 0
+ },
+ "slip": {
+  "title": "Black slip",
+  "color": "#2f2523",
+  "metalness": 0,
+  "roughness": 0.32,
+  "surface": "earthen",
+  "transmission": 0
+ },
+ "smoke": {
+  "title": "Smoked glass",
+  "color": "#937b67",
+  "metalness": 0,
+  "roughness": 0.13,
+  "surface": "lens",
+  "transmission": 0.84
+ },
+ "soot": {
+  "title": "Soot black",
+  "color": "#222324",
+  "metalness": 0,
+  "roughness": 0.75,
+  "surface": "pebble",
+  "transmission": 0
+ },
+ "soy": {
+  "title": "Chestnut glaze",
+  "color": "#70402c",
+  "metalness": 0,
+  "roughness": 0.29,
+  "surface": "glaze",
+  "transmission": 0
+ },
+ "strawpaper": {
+  "title": "Bamboo buff",
+  "color": "#dcb983",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "mulberry",
+  "transmission": 0
+ },
+ "stripweave": {
+  "title": "Gold stripes",
+  "color": "#ffffff",
+  "swatch": "#efb721",
+  "metalness": 0,
+  "roughness": 0.92,
+  "surface": "stripweave",
+  "transmission": 0
+ },
+ "tao": {
+  "title": "River green",
+  "color": "#657264",
+  "metalness": 0,
+  "roughness": 0.47,
+  "surface": "inkrock",
+  "transmission": 0
+ },
+ "terryblue": {
+  "title": "Lagoon",
+  "color": "#509098",
+  "metalness": 0,
+  "roughness": 0.97,
+  "surface": "boucle",
+  "transmission": 0
+ },
+ "terrypink": {
+  "title": "Coral",
+  "color": "#df9881",
+  "metalness": 0,
+  "roughness": 0.97,
+  "surface": "boucle",
+  "transmission": 0
+ },
+ "terrywhite": {
+  "title": "Snow",
+  "color": "#fff9ec",
+  "metalness": 0,
+  "roughness": 0.97,
+  "surface": "boucle",
+  "transmission": 0
+ },
+ "thread": {
+  "title": "Ecru cotton",
+  "color": "#fdf7eb",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "twist",
+  "transmission": 0
+ },
+ "tomato": {
+  "title": "Tomato red",
+  "color": "#d43526",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "travertine": {
+  "title": "Honey stone",
+  "color": "#e2c297",
+  "metalness": 0,
+  "roughness": 0.36,
+  "surface": "veins",
+  "transmission": 0
+ },
+ "turmeric": {
+  "title": "Turmeric",
+  "color": "#ffffff",
+  "swatch": "#eca928",
+  "metalness": 0,
+  "roughness": 0.91,
+  "surface": "turmeric",
+  "transmission": 0
+ },
+ "urushi": {
+  "title": "Black lacquer",
+  "color": "#231514",
+  "metalness": 0,
+  "roughness": 0.24,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "verdant": {
+  "title": "Verde marble",
+  "color": "#456459",
+  "metalness": 0,
+  "roughness": 0.36,
+  "surface": "veins",
+  "transmission": 0
+ },
+ "vermilion": {
+  "title": "Cinnabar",
+  "color": "#ab2b18",
+  "metalness": 0,
+  "roughness": 0.24,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "vermipaper": {
+  "title": "Red paper",
+  "color": "#e94422",
+  "metalness": 0,
+  "roughness": 0.86,
+  "surface": "twill",
+  "transmission": 0
+ },
+ "walnut": {
+  "title": "Walnut",
+  "color": "#98603f",
+  "metalness": 0,
+  "roughness": 0.49,
+  "surface": "veneer",
+  "transmission": 0
+ },
+ "wine": {
+  "title": "Oxblood",
+  "color": "#822e36",
+  "metalness": 0.08,
+  "roughness": 0.39,
+  "surface": "coat",
+  "transmission": 0
+ },
+ "winehide": {
+  "title": "Claret leather",
+  "color": "#792e28",
+  "metalness": 0,
+  "roughness": 0.44,
+  "surface": "hide",
+  "transmission": 0
+ },
+ "woolbrown": {
+  "title": "Chestnut",
+  "color": "#ab7856",
+  "metalness": 0,
+  "roughness": 0.99,
+  "surface": "fleece",
+  "transmission": 0
+ },
+ "woolcream": {
+  "title": "Ivory",
+  "color": "#fdf0d8",
+  "metalness": 0,
+  "roughness": 0.99,
+  "surface": "fleece",
+  "transmission": 0
+ },
+ "woolgrey": {
+  "title": "Dove",
+  "color": "#9d9c98",
+  "metalness": 0,
+  "roughness": 0.99,
+  "surface": "fleece",
+  "transmission": 0
+ },
+ "xuan": {
+  "title": "Warm white",
+  "color": "#fffbe9",
+  "metalness": 0,
+  "roughness": 0.94,
+  "surface": "mulberry",
+  "transmission": 0
+ }
+}

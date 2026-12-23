@@ -4,6 +4,8 @@ import { chromium } from 'playwright'
 import { pack } from '../src/pack.js'
 
 const url = process.env.BASE_URL || 'http://127.0.0.1:8000/'
+const catalog = JSON.parse(await readFile('catalog.json'))
+const menu = JSON.parse(await readFile('finishes.json'))
 const browser = await chromium.launch({
   channel: process.env.CHROME_CHANNEL || 'chrome',
   headless: true,
@@ -20,14 +22,15 @@ try {
   async function ready(file) {
     await page.waitForFunction(name =>
       document.querySelector('#get').download === name &&
-      document.querySelector('#stage').className === '' &&
+      !document.querySelector('#stage').matches('.loading, .failed') &&
       document.querySelector('#get').href.startsWith('blob:'), file)
   }
-  async function download(file) {
+  async function download(file, source = file, id, key) {
     const [d] = await Promise.all([page.waitForEvent('download'), click('#get')])
     assert.equal(d.suggestedFilename(), file)
     const bytes = await readFile(await d.path())
-    const expected = await pack(file, name => readFile('models/' + name))
+    const body = key && catalog.find(m => m.id === id).finishes[0]
+    const expected = await pack(source, name => readFile('models/' + name), key && { material: body, name: key, ...menu[key] })
     assert.ok(bytes.equals(expected), file + ' differs from the offline exporter')
   }
   await page.goto(url)
@@ -64,6 +67,13 @@ try {
   assert.equal(await page.locator('#play-motion').getAttribute('aria-pressed'), 'true')
   await click('#play-motion')
   await download('gramophone.lod1.glb')
+  await click('#swatches button:nth-child(2)')
+  await ready('gramophone-walnut.lod1.glb')
+  assert.equal(await page.evaluate(() => location.hash), '#gramophone/1/walnut')
+  assert.equal(await text('#finish-name'), menu.walnut.title)
+  await download('gramophone-walnut.lod1.glb', 'gramophone.lod1.glb', 'gramophone', 'walnut')
+  await click('#swatches button:nth-child(1)')
+  await ready('gramophone.lod1.glb')
   await click('#bookmark')
   await click('#saved')
   assert.equal(await text('#total'), '1')
@@ -87,6 +97,19 @@ try {
   await ready('umbrella.lod2.glb')
   assert.equal(await text('#number'), '#1000')
   await download('umbrella.lod2.glb')
+  assert.equal(await page.locator('#copy').evaluate(el => el.parentElement.tagName), 'NAV')
+  assert.ok(await page.locator('#light').isHidden())
+  await page.fill('#query', 'opal globe')
+  await click('[data-id="opal"]')
+  await ready('opal.lod2.glb')
+  const unlit = await canvas.screenshot()
+  await click('#light')
+  assert.equal(await page.locator('#light').getAttribute('aria-pressed'), 'true')
+  assert.equal(await page.locator('#stage.lit').count(), 1)
+  await page.waitForTimeout(300)
+  assert.ok(!unlit.equals(await canvas.screenshot()), 'turning the lamp on should change the frame')
+  await click('#light')
+  assert.equal(await page.locator('#stage.lit').count(), 0)
   await page.fill('#query', '#1001')
   assert.equal(await text('#total'), '1')
   await click('[data-id="dress-watch"]')
@@ -107,6 +130,7 @@ try {
   await page.fill('#query', '狼毫笔')
   await click('[data-id="langhao"]')
   await ready('langhao.lod0.glb')
+  assert.ok(await page.locator('.heading #copy').isVisible())
   assert.ok(await page.locator('#get').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight))
   await click('#back')
   await page.waitForSelector('body:not(.open)')

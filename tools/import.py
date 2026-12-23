@@ -41,7 +41,9 @@ for m in models:
     key = m["id"]
     if not re.fullmatch(r"[a-z0-9-]+", key):
         sys.exit(f"Invalid model ID {key}")
-    record = {k: m[k] for k in ("id", "title", "category", "names", "animated", "lo", "hi") if k in m}
+    if m["body"] != m["finishes"][0] or len(set(m["finishes"])) != 3:
+        sys.exit(f"Unexpected finishes for {key}")
+    record = {k: m[k] for k in ("id", "title", "category", "names", "finishes", "animated", "lo", "hi") if k in m}
     record["levels"] = []
     for i in range(3):
         level = m["levels"][i]
@@ -60,6 +62,18 @@ for m in models:
     save(f"shadows/{key}.png", (PREVIEWS / "contact" / f"{key}-floor.png").read_bytes())
     catalog.append(record)
 
+# The first finish is baked into each GLB. The viewer applies the other two to the
+# material named after the first, so publish their settings and maps too.
+source_menu = json.loads((SOURCE / "interior/finishes.json").read_text())
+menu = {k: {f: source_menu[k][f] for f in ("title", "color", "swatch", "metalness", "roughness", "surface", "transmission")
+            if f in source_menu[k]}
+        for k in sorted({k for m in catalog for k in m["finishes"]})}
+textures |= {f"{f['surface']}-{t}.png" for f in menu.values() for t in ("colour", "orm", "normal")}
+save("finishes.json", (json.dumps(menu, indent=1, ensure_ascii=False) + "\n").encode())
+# Lamps: the viewer's light switch makes these materials glow and adds a light per lens.
+source_lamps = json.loads((SOURCE / "interior/lighting.json").read_text())
+lamps = [(m["id"], source_lamps[m["id"]]) for m in catalog if m["id"] in source_lamps]
+save("lighting.json", ("{\n" + ",\n".join(json.dumps(k) + ": " + json.dumps(v, separators=(",", ":")) for k, v in lamps) + "\n}\n").encode())
 for name in sorted(textures):
     save("models/" + name, (PACK / name).read_bytes())
 save("catalog.json", ("[\n" + ",\n".join(json.dumps(m, ensure_ascii=False) for m in catalog) + "\n]\n").encode())

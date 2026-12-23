@@ -2,6 +2,9 @@ import { pack } from './pack.js'
 
 const $ = selector => document.querySelector(selector)
 const mobile = matchMedia('(max-width:760px)')
+// Models, previews and shadows load from this folder or URL. The npm package's
+// server points it at the GitHub repository; the public site leaves it empty.
+const assets = document.querySelector('meta[name="polyinterior-assets"]')?.content ?? ''
 const saved = new Set()
 try {
   for (const id of JSON.parse(localStorage.getItem('polyinterior.saved') || '[]')) saved.add(id)
@@ -24,6 +27,7 @@ const label = (id, title) => $(id).setAttribute('aria-label', $(id).title = titl
 const caption = select => select.parentNode.querySelector('span').textContent = select.selectedOptions[0].text
 const format = n => n.toLocaleString('en-US')
 let all = [], results = [], model, viewer, request, timeout
+let menu = {}, finish = 0, lamps = {}
 let limit = 0
 
 function notice(message) {
@@ -40,7 +44,7 @@ function addCards() {
     card.dataset.id = m.id
     card.title = m.title
     card.innerHTML = '<span class="thumb"><img loading="lazy" alt=""><svg class="motion"><use href="#play"/></svg><svg class="kept"><use href="#save"/></svg></span><strong></strong><small></small>'
-    card.querySelector('img').src = 'previews/' + m.id + '.webp'
+    card.querySelector('img').src = assets + 'previews/' + m.id + '.webp'
     card.querySelector('strong').textContent = m.title
     card.querySelector('small').textContent = m.category
     if (!m.animated) card.querySelector('.motion').remove()
@@ -83,6 +87,23 @@ function updateBookmark() {
   cards.querySelector('[aria-current] .kept')?.toggleAttribute('hidden', !saved.has(model.id))
 }
 
+// A lamp's light settings, with its first finish swapped for the one on show.
+function lamp() {
+  const light = lamps[model.id]
+  if (!light) return null
+  const shown = key => key === model.finishes[0] ? model.finishes[finish] : key
+  return { ...light, emit: light.emit.map(shown), pass: (light.pass ?? []).map(shown) }
+}
+
+// The light switch stays where it was as you move between lamps.
+function updateLight() {
+  const on = enabled('#light')
+  $('#light').hidden = !lamps[model.id]
+  label('#light', on ? 'Turn light off' : 'Turn light on')
+  stage.classList.toggle('lit', on && Boolean(lamps[model.id]))
+  viewer?.light(on)
+}
+
 function cameraReset() {
   $('#camera').value = 'studio'
   caption($('#camera'))
@@ -98,6 +119,27 @@ function updateMotion() {
   viewer?.play(play)
 }
 
+// The first finish is baked into each GLB; the others are applied while packing.
+function look() {
+  if (!finish) return undefined
+  return { material: model.finishes[0], name: model.finishes[finish], ...menu[model.finishes[finish]] }
+}
+
+function updateFinish() {
+  $('#swatches').replaceChildren(...model.finishes.map((key, i) => {
+    const button = document.createElement('button')
+    const f = menu[key]
+    button.title = f.title
+    button.setAttribute('aria-label', f.title)
+    button.setAttribute('aria-pressed', i === finish)
+    button.style.setProperty('--swatch', f.swatch || f.color)
+    button.classList.toggle('glass', f.transmission > 0)
+    button.onclick = () => { if (finish !== i) { finish = i; open(model) } }
+    return button
+  }))
+  $('#finish-name').textContent = menu[model.finishes[finish]].title
+}
+
 function updateTitle() {
   document.title = model.title + ' — PolyInterior'
   $('h2').textContent = model.title
@@ -107,34 +149,38 @@ function updateTitle() {
   $('#size').textContent = cm.join(' × ') + ' cm'
   $('#triangles').textContent = format(model.levels[detail.value].triangles) + ' triangles'
   caption(detail)
+  updateFinish()
   updateBookmark()
 }
 
 function path() {
-  return '#' + model.id + (detail.value === '0' ? '' : '/' + detail.value)
+  return '#' + model.id + (detail.value === '0' ? '' : '/' + detail.value) + (finish ? '/' + model.finishes[finish] : '')
 }
 
 async function load() {
   request?.abort()
   request = new AbortController()
   const { signal } = request
-  const file = model.id + '.lod' + detail.value + '.glb'
+  const source = model.id + '.lod' + detail.value + '.glb'
+  const file = (finish ? model.id + '-' + model.finishes[finish] : model.id) + '.lod' + detail.value + '.glb'
   if (link.href) URL.revokeObjectURL(link.href)
   link.removeAttribute('href')
   link.setAttribute('aria-disabled', 'true')
   link.querySelector('small').textContent = ''
-  stage.className = 'loading'
-  poster.src = 'previews/' + model.id + '.webp'
-  poster.hidden = false
-  $('#status').textContent = 'Loading 3D…'
+  // Show a hint over the empty stage until the model is ready. The still preview
+  // appears only if the 3D view fails.
+  stage.classList.remove('failed')
+  stage.classList.add('loading')
+  poster.hidden = true
+  $('#status').textContent = 'Loading 3D model…'
   updateTitle()
   const module = import('../viewer.min.js').catch(() => null)
   try {
-    const bytes = await pack(file, async name => {
-      const response = await fetch('models/' + name, {signal})
+    const bytes = await pack(source, async name => {
+      const response = await fetch(assets + 'models/' + name, {signal})
       if (!response.ok) throw new Error(name + ' unavailable')
       return new Uint8Array(await response.arrayBuffer())
-    })
+    }, look())
     if (signal.aborted) return
     link.href = URL.createObjectURL(new Blob([bytes], {type: 'model/gltf-binary'}))
     link.download = file
@@ -143,23 +189,25 @@ async function load() {
     const engine = await module
     if (signal.aborted) return
     if (!engine) throw new Error('Viewer could not load')
-    viewer ??= engine.createViewer(canvas)
+    viewer ??= engine.createViewer(canvas, assets)
     updateMotion()
-    await viewer.show(model, bytes, () => !signal.aborted)
+    viewer.light(enabled('#light'))
+    await viewer.show(model, bytes, () => !signal.aborted, lamp())
     if (signal.aborted) return
-    stage.className = ''
-    poster.hidden = true
+    stage.classList.remove('loading')
     $('#status').textContent = ''
   } catch (error) {
     if (signal.aborted) return
     console.warn(error)
-    stage.className = 'failed'
+    stage.classList.replace('loading', 'failed')
+    poster.src = assets + 'previews/' + model.id + '.webp'
+    poster.hidden = false
     $('#status').textContent = link.href ? '3D unavailable. Check WebGL 2 or download the GLB.' : 'Model unavailable. Select again to retry.'
   }
 }
 
-function open(next, route = true) {
-  if (mobile.matches) {
+function open(next, route = true, choice) {
+  if (mobile.matches && !document.body.classList.contains('open')) {
     document.body.classList.add('open')
     $('.library').inert = true
     $('header').inert = true
@@ -167,6 +215,8 @@ function open(next, route = true) {
   }
   const changed = model !== next
   model = next
+  if (choice !== undefined) finish = choice
+  else if (changed) finish = 0
   if (route && location.hash !== path()) {
     const push = mobile.matches && !location.hash
     history[push ? 'pushState' : 'replaceState']({overlay: push || history.state?.overlay}, '', path())
@@ -180,12 +230,19 @@ function open(next, route = true) {
     toggle('#play-motion', false)
     updateMotion()
   }
+  updateLight()
   load()
 }
 
-// Wide screens keep the download in the top bar; phones show it under the model.
+// Wide screens keep Share and the download in the top bar. On phones the model view
+// covers the top bar, so Share sits by the bookmark and the download under the model.
 function placeDownload() {
-  (mobile.matches ? $('article') : $('nav')).append(link)
+  const share = $('#copy')
+  share.classList.toggle('square', mobile.matches)
+  if (mobile.matches) {
+    $('#bookmark').before(share)
+    $('article').append(link)
+  } else $('nav').append(share, link)
 }
 
 function step(delta) {
@@ -217,10 +274,12 @@ function closeOverlay() {
 }
 
 function route() {
-  const [id, level] = location.hash.slice(1).split('/')
+  const [id, ...rest] = location.hash.slice(1).split('/')
   const target = all.find(m => m.id === id)
-  detail.value = ['1','2'].includes(level) ? level : '0'
-  if (target) open(target, false)
+  // A link names an optional level (0 to 2) and finish in either order, such as #opal/1/peach.
+  const level = rest.find(part => /^[0-2]$/.test(part))
+  detail.value = level ?? '0'
+  if (target) open(target, false, Math.max(0, target.finishes.indexOf(rest.find(part => !/^[0-2]$/.test(part)))))
   else if (mobile.matches) closeOverlay()
   else open(results[0] || all[0], false)
 }
@@ -234,9 +293,9 @@ function back() {
 }
 
 async function init() {
-  const response = await fetch('catalog.json')
-  if (!response.ok) throw new Error('Catalog unavailable')
-  all = await response.json()
+  const files = await Promise.all(['catalog.json', 'finishes.json', 'lighting.json'].map(name => fetch(name)))
+  if (files.some(file => !file.ok)) throw new Error('Catalog unavailable')
+  ;[all, menu, lamps] = await Promise.all(files.map(file => file.json()))
   all.forEach((m,i) => {
     m.number = i + 1
     m.search = [m.id, m.title, m.category, ...(m.names || []), '#' + String(m.number).padStart(4,'0')].join(' ').toLowerCase()
@@ -285,6 +344,7 @@ async function init() {
     if (!i) updateMotion()
     else viewer[['spin', 'wire', 'grid'][i-1]](enabled(id))
   }
+  $('#light').onclick = () => { toggle('#light'); updateLight() }
   $('#prev-model').onclick = () => step(-1)
   $('#next-model').onclick = () => step(1)
   $('#back').onclick = back
