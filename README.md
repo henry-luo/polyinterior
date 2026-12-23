@@ -18,6 +18,8 @@ Explore 1,001 interior objects in 101 categories, from furniture and lighting to
 <a href="https://henry-luo.github.io/polyinterior/#sneakers"><img src="previews/sneakers.webp" alt="Low top canvas sneakers" title="Low top canvas sneakers" width="24%"></a>
 </p>
 
+PolyInterior is part of [PolyWorld](https://github.com/henry-luo/polyworld), an open library that aims to become the largest collection of procedural 3D models: photorealistic, physically and biologically accurate, modular, highly configurable, animated and rich in metadata, and as easy for AI agents to use as for people. PolyInterior publishes the model library of Interior, PolyWorld's generator of furniture, lighting and household objects, developed in [Lambda Script](https://github.com/henry-luo/lambda).
+
 ## In motion
 
 Eight of the 66 animated objects, captured from the 3D viewer. Open one and press play to run its animation in the browser.
@@ -166,6 +168,23 @@ npm run test:browser
 The build bundles [src/viewer.js](src/viewer.js) as `viewer.min.js`. The asset test checks the inventory and validates all standalone exports with the Khronos glTF Validator. The command-line test checks search, export and the viewer server; add `-- --remote` to also download a model from the release tag. The browser test exercises desktop and mobile layouts in headless Chrome against a server on port 8000. Set `BASE_URL` to test another deployment.
 
 Maintainers with a PolyWorld source checkout can regenerate the asset pack with `python3 tools/import.py /path/to/source` using Python 3 and cwebp. The import verifies the original GLB hashes, copies only the referenced maps, and extracts one three-quarter view from each studio sheet. Build the standalone archive with `./tools/release.sh` using Node.js, tar, shasum and zstd. Rebuild the README's animated previews and collection sheets in `docs/images/` with `node tools/gallery.mjs` after `npm ci`, using Chrome, img2webp and cwebp.
+
+## The PolyWorld family
+
+PolyInterior follows [the standards that every PolyWorld model shares](https://github.com/henry-luo/polyworld#one-standard-for-every-model), with PolyPlant, PolyFlora, PolyAqua and PolyAnimal.
+
+| Project | Subjects | Models |
+|---|---|---:|
+| [PolyPlant](https://github.com/henry-luo/polyplant) | Trees, shrubs, grasses, ferns, crops, climbers, mosses and other plants | 1,549 |
+| [PolyFlora](https://github.com/henry-luo/polyflora) | Flowers, succulents, cacti, orchids, wildflowers, mushrooms, cones and nuts | 1,206 |
+| [PolyAqua](https://github.com/henry-luo/polyaqua) | Fish, corals, invertebrates, marine mammals, water plants and aquarium scenery | 626 |
+| [PolyAnimal](https://github.com/henry-luo/polyanimal) | Insects, arachnids, molluscs, reptiles, amphibians, myriapods and crustaceans, with their life stages | 1,553 |
+| [PolyInterior](https://github.com/henry-luo/polyinterior) | Furniture, lighting, kitchenware, tools, office and classroom equipment, musical instruments, clothing, and designs from many periods and cultures | 1,001 |
+| **Total** | | **5,935** |
+
+After counting shared models once, the five libraries cover **5,907 of the 8,548 entries** in [PolyWorld's shared catalog](https://github.com/henry-luo/polyworld#one-catalog). The remaining 2,641 entries await standalone release, among them 1,249 more interior designs.
+
+Coming soon are **PolyGarden**, to design gardens and walk through them, and **PolyStudio**, an offline editor for every PolyWorld model, developed in Lambda Script. [Read more on PolyWorld](https://github.com/henry-luo/polyworld#coming-soon).
 
 ## Credits and license
 
