@@ -99,36 +99,31 @@ Every object comes in three finishes. Pick one with the swatches under its name,
 - In this repository, `models/<id>.lod<level>.glb` files reference shared PNG maps in the same folder. Keep them together. The byte counts in the catalog describe those source GLBs. [SHA256SUMS](SHA256SUMS) covers the catalog, finishes, lamp settings, models, textures, thumbnails and studio shadows.
 - The [release archive](https://github.com/henry-luo/polyinterior/releases/latest) contains 3,003 standalone GLBs grouped by detail level, each in its first finish. With Zstandard installed, unpack it with `zstd -dc polyinterior-v1.0.1.tar.zst | tar -xf -`. Allow about 6 GB for the extracted files.
 
-To embed the textures locally, run the exporter from the project folder with Node.js 22 or later. It requires no installed packages. It writes to `exports/` by default. Add a finish ID or a position from 0 to 2 to export another finish.
+To get a standalone GLB with the textures embedded, use **Download GLB** in the viewer or `polyinterior export` [on your computer](#run-it-locally).
 
-```sh
-node tools/export.mjs bow-back 0
-node tools/export.mjs bow-back 0 exports walnut
-node tools/export.mjs all 2 exports/mobile
-```
+## Run it locally
 
-## Command line
-
-The [npm package](https://www.npmjs.com/package/polyinterior) adds a `polyinterior` command. It searches the catalog, exports standalone GLBs in any finish and runs the viewer on your computer. You need Node.js 22 or later. The package holds the viewer and the catalog, about 1 MB unpacked. Models, textures and previews download from this repository when you open or export them.
+Use the [npm package](https://www.npmjs.com/package/polyinterior) to run the viewer and the `polyinterior` command on your computer. You need Node.js 22 or later. The package holds the viewer and the catalog, about 1 MB unpacked. Models, textures and previews download from this repository as you open or export them, so you don't need a clone, which takes about 750 MB.
 
 ```bash
 npm install -g polyinterior
+polyinterior ui                                          # the viewer at http://localhost:8080/
+polyinterior ui bow-back --finish walnut                 # open a model in a finish
 polyinterior query sofa                                  # search IDs, names, categories and numbers
 polyinterior info chesterfield                           # size, triangles per level and finishes
 polyinterior export gramophone --level 1 --finish walnut # writes gramophone-walnut.lod1.glb
-polyinterior ui bow-back                                 # the viewer at http://localhost:8080/#bow-back
 ```
 
-To run a command without installing, use `npx polyinterior`.
+To run a command without installing, use `npx polyinterior`. The interactive viewer needs WebGL 2. Downloads also work with static previews when WebGL is unavailable.
 
 | Command | What it does |
 |---|---|
+| `ui [id]` | Serves the viewer on `localhost` and opens it in your browser. Add `--level` and `--finish` to open a model that way, `--port` to choose the port, or `--no-open` to only print the address. |
 | `list` | Lists all 1,001 models in catalog order. Narrow the list with `--category` or `--animated`. Print `--json` or `--ids`. |
 | `query <words>` | Finds models whose ID, name, category or catalog number, such as `#0453`, contains every word. |
-| `info <id>` | Shows the size in centimetres, triangles per level, the three finishes and a link to the online viewer. |
+| `info <id>` | Shows the size in centimetres, triangles per level, the three finishes, any light and a link to the online viewer. |
 | `categories` | Lists the 101 categories with their model counts. |
 | `export <id>...` | Writes standalone GLBs with embedded textures. Choose `--level` 0 to 2 and `--finish` by ID or position. `all` exports the whole catalog. `-o` names a folder, or a file for one model. |
-| `ui [id]` | Serves the viewer on `localhost` and opens it in your browser. Add `--level` and `--finish` to open a model that way, or `--no-open` to only print the address. |
 
 Each package release reads the models tagged with its version, so its catalog and models always agree. To use a mirror or a local clone instead, pass `--assets <url or folder>` or set `POLYINTERIOR_ASSETS`. In Node, the same features are available as functions:
 
@@ -140,15 +135,25 @@ const { name, bytes } = await exportGLB(sofa.id, { level: 1, finish: 'saddle' })
 // name is chesterfield-saddle.lod1.glb; bytes is a standalone GLB
 ```
 
-## Run the viewer locally
+### From a clone
 
-Run `polyinterior ui`, or serve this folder over HTTP and open [localhost:8000](http://localhost:8000/). From a clone, the viewer reads the models in this folder. The site includes its browser dependencies. The interactive viewer needs WebGL 2. Downloads also work with static previews when WebGL is unavailable.
+A clone holds every model, so the viewer and the exporter work offline. Serve the folder over HTTP and open [localhost:8000](http://localhost:8000/), or run `npm start` for the same server as `polyinterior ui`. Either way, the viewer reads the models in the clone.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-For development, run the following in a second terminal with Node.js and Chrome installed.
+The exporter writes standalone GLBs from the clone's models with no installed packages. It writes to `exports/` by default. Add a finish ID or a position from 0 to 2 to export another finish.
+
+```sh
+node tools/export.mjs bow-back 0
+node tools/export.mjs bow-back 0 exports walnut
+node tools/export.mjs all 2 exports/mobile
+```
+
+### Development
+
+Install the development tools and run the tests with Node.js and Chrome.
 
 ```sh
 npm ci
@@ -158,7 +163,7 @@ npm run test:cli
 npm run test:browser
 ```
 
-The build bundles [src/viewer.js](src/viewer.js) as `viewer.min.js`. The asset test checks the inventory and validates all standalone exports with the Khronos glTF Validator. The command-line test checks search, export and the viewer server; add `-- --remote` to also download a model from the release tag. The browser test exercises desktop and mobile layouts in headless Chrome. Set `BASE_URL` to test another deployment.
+The build bundles [src/viewer.js](src/viewer.js) as `viewer.min.js`. The asset test checks the inventory and validates all standalone exports with the Khronos glTF Validator. The command-line test checks search, export and the viewer server; add `-- --remote` to also download a model from the release tag. The browser test exercises desktop and mobile layouts in headless Chrome against a server on port 8000. Set `BASE_URL` to test another deployment.
 
 Maintainers with a PolyWorld source checkout can regenerate the asset pack with `python3 tools/import.py /path/to/source` using Python 3 and cwebp. The import verifies the original GLB hashes, copies only the referenced maps, and extracts one three-quarter view from each studio sheet. Build the standalone archive with `./tools/release.sh` using Node.js, tar, shasum and zstd. Rebuild the README's animated previews and collection sheets in `docs/images/` with `node tools/gallery.mjs` after `npm ci`, using Chrome, img2webp and cwebp.
 
