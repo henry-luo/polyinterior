@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { chromium } from 'playwright'
 
 const OUT = 'docs/images'
-const MOTION = ['newton', 'metronome', 'fan', 'book-chest', 'barber-pole', 'mobile', 'guillotine', 'pendulum']
+const MOTION = ['newton', 'metronome', 'fan', 'book-chest', 'barber-pole', 'tam-tam', 'guillotine', 'pendulum']
 const FPS = 20, SIZE = 400, MAX_FRAMES = 90
 const catalog = JSON.parse(await readFile('catalog.json'))
 const [mode = 'all', ...picked] = process.argv.slice(2)
@@ -79,7 +79,7 @@ async function motion(id) {
     frames.push(file)
   }
   const target = join(OUT, id + '.webp')
-  execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', '72', '-m', '6', '-d', String(Math.round(step * 1000)),
+  execFileSync('img2webp', ['-loop', '0', '-kmin', '3', '-kmax', '5', '-lossy', '-q', '72', '-m', '6', '-d', String(Math.round(step * 1000)),
     ...frames, '-o', target])
   await rm(work, { recursive: true })
   console.log(target, count, 'frames,', (await readFile(target)).length, 'bytes')
