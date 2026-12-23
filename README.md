@@ -97,7 +97,7 @@ Every object comes in three finishes. Pick one with the swatches under its name,
 - [lighting.json](lighting.json) describes the 55 objects that give light: which materials glow, the colour temperature, the light output, and each bulb or flame position in millimetres. Spot lights also give a direction and beam angle. The four hanging lanterns place their lights in the swinging `pivot` node so the light moves with them.
 - GLBs use +Y up, +Z forward and the object's low point as the placement height. Raise wall and ceiling pieces to the desired elevation. The viewer reports width × height × depth in centimetres from the inventory bounds.
 - In this repository, `models/<id>.lod<level>.glb` files reference shared PNG maps in the same folder. Keep them together. The byte counts in the catalog describe those source GLBs. [SHA256SUMS](SHA256SUMS) covers the catalog, finishes, lamp settings, models, textures, thumbnails and studio shadows.
-- The [release archive](https://github.com/henry-luo/polyinterior/releases/latest) contains 3,003 standalone GLBs grouped by detail level, each in its first finish. With Zstandard installed, unpack it with `zstd -dc polyinterior-v1.0.1.tar.zst | tar -xf -`. Allow about 6 GB for the extracted files.
+- The [release archive](https://github.com/henry-luo/polyinterior/releases/latest) contains 3,003 standalone GLBs grouped by detail level, each in its first finish. With Zstandard installed, unpack it with `zstd -dc polyinterior-v1.1.0.tar.zst | tar -xf -`. Allow about 6 GB for the extracted files.
 
 To get a standalone GLB with the textures embedded, use **Download GLB** in the viewer or `polyinterior export` [on your computer](#run-it-locally).
 
