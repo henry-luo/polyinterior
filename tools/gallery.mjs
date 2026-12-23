@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { chromium } from 'playwright'
 
 const OUT = 'docs/images'
-const MOTION = ['newton', 'metronome', 'fan', 'book-chest', 'barber-pole', 'tam-tam', 'guillotine', 'pendulum']
+const MOTION = ['newton', 'metronome', 'fan', 'book-chest', 'barber-pole', 'mixer', 'guillotine', 'pendulum']
 const FPS = 20, SIZE = 400, MAX_FRAMES = 90
 const catalog = JSON.parse(await readFile('catalog.json'))
 const [mode = 'all', ...picked] = process.argv.slice(2)

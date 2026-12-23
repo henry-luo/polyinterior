@@ -29,7 +29,7 @@ Eight of the 66 animated objects, captured from the 3D viewer. Open one and pres
 <a href="https://henry-luo.github.io/polyinterior/#book-chest"><img src="docs/images/book-chest.webp" alt="Chinese portable scholar book chest" title="Chinese portable scholar book chest" width="24%"></a>
 <br>
 <a href="https://henry-luo.github.io/polyinterior/#barber-pole"><img src="docs/images/barber-pole.webp" alt="Rotating barber pole" title="Rotating barber pole" width="24%"></a>
-<a href="https://henry-luo.github.io/polyinterior/#tam-tam"><img src="docs/images/tam-tam.webp" alt="Suspended gong on stand" title="Suspended gong on stand" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#mixer"><img src="docs/images/mixer.webp" alt="Stand mixer" title="Stand mixer" width="24%"></a>
 <a href="https://henry-luo.github.io/polyinterior/#guillotine"><img src="docs/images/guillotine.webp" alt="Guillotine paper trimmer" title="Guillotine paper trimmer" width="24%"></a>
 <a href="https://henry-luo.github.io/polyinterior/#pendulum"><img src="docs/images/pendulum.webp" alt="Simple pendulum stand" title="Simple pendulum stand" width="24%"></a>
 </p>
