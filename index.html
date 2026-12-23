@@ -32,7 +32,7 @@
   <symbol id="tri" viewBox="0 0 24 24"><path d="M12 3 22 20H2ZM7 11.5h10L12 20Z"/></symbol>
 </svg>
 <header>
-  <a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">PolyInterior</a>
+  <a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">Poly<span>Interior</span></a>
   <label class="search">
     <svg><use href="#search"/></svg>
     <input type="search" id="query" placeholder="Search 1,001 models…" aria-label="Search models" autocomplete="off" spellcheck="false">
@@ -41,6 +41,7 @@
   <nav>
     <button id="saved" aria-label="Saved models" aria-pressed="false"><svg><use href="#save"/></svg><span>Saved</span><span id="saved-count"></span></button>
     <a class="github" href="https://github.com/henry-luo/polyinterior" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
+    <a id="get" download aria-disabled="true" title="Download the selected detail level as GLB"><svg><use href="#download"/></svg><span>Download <span>GLB</span></span><small></small></a>
   </nav>
 </header>
 <main>
@@ -73,13 +74,23 @@
       <img id="poster" alt="">
       <canvas aria-label="3D model. Drag to rotate, scroll or pinch to zoom, right drag to pan."></canvas>
       <div class="topline">
-        <label class="select" id="view-wrap">
-          <svg><use href="#cube"/></svg><span>Studio</span><svg><use href="#down"/></svg>
-          <select id="camera" aria-label="Camera angle">
-            <option value="studio">Studio</option><option value="front">Front</option>
-            <option value="side">Side</option><option value="top">Top</option>
-          </select>
-        </label>
+        <div class="views">
+          <label class="select" id="view-wrap">
+            <svg><use href="#cube"/></svg><span>Studio</span><svg><use href="#down"/></svg>
+            <select id="camera" aria-label="Camera angle">
+              <option value="studio">Studio</option><option value="front">Front</option>
+              <option value="side">Side</option><option value="top">Top</option>
+            </select>
+          </label>
+          <label class="select" id="detail-wrap">
+            <span>Full detail · L0</span><svg><use href="#down"/></svg>
+            <select id="detail" aria-label="Detail level">
+              <option value="0">Full detail · L0</option>
+              <option value="1">Game · L1</option>
+              <option value="2">Mobile · L2</option>
+            </select>
+          </label>
+        </div>
         <button class="square" id="expand-view" title="Expand viewer" aria-label="Expand viewer"><svg><use href="#expand"/></svg></button>
         <button class="square" id="back" title="Back to library" aria-label="Back to library"><svg><use href="#close"/></svg></button>
       </div>
@@ -107,17 +118,6 @@
         <span title="Width × height × depth"><svg><use href="#ruler"/></svg><span id="size"></span></span>
         <span><svg><use href="#tri"/></svg><span id="triangles"></span></span>
         <a href="https://github.com/henry-luo/polyinterior/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
-      </div>
-      <div class="actions">
-        <label class="select" id="detail-wrap">
-          <span>Full detail · L0</span><svg><use href="#down"/></svg>
-          <select id="detail" aria-label="Detail level">
-            <option value="0">Full detail · L0</option>
-            <option value="1">Game · L1</option>
-            <option value="2">Mobile · L2</option>
-          </select>
-        </label>
-        <a id="get" download aria-disabled="true"><svg><use href="#download"/></svg>Download GLB <small></small></a>
       </div>
     </article>
   </section>

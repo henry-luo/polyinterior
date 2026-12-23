@@ -183,6 +183,11 @@ function open(next, route = true) {
   load()
 }
 
+// Wide screens keep the download in the top bar; phones show it under the model.
+function placeDownload() {
+  (mobile.matches ? $('article') : $('nav')).append(link)
+}
+
 function step(delta) {
   if (results.length < 2) return
   let i = results.indexOf(model)
@@ -239,6 +244,7 @@ async function init() {
   })
   for (const name of [...new Set(all.map(m => m.category))].sort()) category.add(new Option(name, name))
   $('#saved-count').textContent = saved.size || ''
+  placeDownload()
   filter()
   route()
   $('.results').onscroll = ({target}) => {
@@ -285,6 +291,7 @@ async function init() {
   $('#expand-view').onclick = () => expand(!document.body.classList.contains('expanded'))
   window.onhashchange = route
   mobile.onchange = () => {
+    placeDownload()
     expand(false)
     closeOverlay()
     route()

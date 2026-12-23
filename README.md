@@ -78,7 +78,7 @@ The first 1,000 objects form ten collections of 100. Each row of a sheet is one 
 
 ## Coming Soon
 
-Our first batch included 1,000 objects. We’ve added an [animated wristwatch](https://henry-luo.github.io/polyinterior/#dress-watch) as model #1,001. We’ll release the next batch of 1,000 objects soon.
+Our first batch included 1,000 objects. We’ll release the next batch of 1,000 objects soon.
 
 ## Find a model
 
@@ -86,7 +86,7 @@ Search by name, category, ID, or catalog number such as `#0453`. The opening gri
 
 Drag to orbit, scroll or pinch to zoom, and right-drag or use two fingers to pan. Choose a camera angle or use the toolbar to play an animation, turn on auto-rotation, inspect the wireframe, toggle the floor grid or reset the view. The arrow keys step through results. Press `/` to search or `Esc` to leave the expanded view.
 
-Choose full detail (L0), game (L1) or mobile (L2), then select **Download GLB**. The file includes the model's default materials, textures and any animation. The link button copies a URL for that object and level, such as [the game version of the gramophone](https://henry-luo.github.io/polyinterior/#gramophone/1).
+Choose full detail (L0), game (L1) or mobile (L2) from the menu above the model, then select **Download GLB** at the top right. On a phone, the button sits below the model. The file includes the model's default materials, textures and any animation. The link button copies a URL for that object and level, such as [the game version of the gramophone](https://henry-luo.github.io/polyinterior/#gramophone/1).
 
 ## Use the assets
 

@@ -14,21 +14,23 @@ button,select,a{cursor:pointer;touch-action:manipulation}
 button,a,.select,.square{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 :focus-visible,.select:focus-within,label.square:focus-within,.search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 svg{display:block;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-header,nav,.brand,.search,.filters,.topline,.toolbar,.ident,.heading,.stats,.stats>span,.actions{display:flex;align-items:center}
+header,nav,.brand,.search,.filters,.topline,.toolbar,.ident,.heading,.stats,.stats>span{display:flex;align-items:center}
 header{height:var(--bar);border-bottom:1px solid var(--rule);padding:0 var(--space);justify-content:space-between;gap:24px}
-.brand{font-size:24px;letter-spacing:-1.15px;font-weight:720;gap:10px}
-.search{gap:10px;padding:0 14px;width:min(39vw,590px);height:42px;color:var(--muted);border-radius:10px;background:#f4f3ef;border:1px solid var(--rule)}
+.brand{font-size:24px;letter-spacing:-1.15px;font-weight:720;gap:0;flex:none}
+.brand img{margin-right:10px}
+.brand span{color:var(--accent)}
+.search{gap:10px;padding:0 14px;flex:0 1 590px;min-width:0;height:42px;color:var(--muted);border-radius:10px;background:#f4f3ef;border:1px solid var(--rule)}
 input{flex:1;min-width:0;color:var(--ink);font-size:14px}
 input:focus-visible,select:focus-visible{outline:none}
 kbd{font:13px/20px ui-monospace,monospace;border:1px solid #dcd9d2;background:var(--paper);border-radius:4px;text-align:center;width:21px}
 input:not(:placeholder-shown)+kbd{display:none}
-nav{gap:24px;font-weight:550;font-size:14px}
+nav{gap:24px;font-weight:550;font-size:14px;flex:none}
 .github{border-left:1px solid var(--rule);padding-left:24px;gap:5px}
 .github svg{width:16px}
 #saved-count:empty{display:none}
 button[aria-pressed=true],nav a:hover,nav button:hover,.stats a:hover{color:var(--accent)}
 #bookmark[aria-pressed=true] svg,#saved[aria-pressed=true] svg{fill:currentColor}
-main{height:calc(100% - var(--bar));display:grid;grid-template-columns:47% 53%}
+main{height:calc(100% - var(--bar));display:grid;grid-template-columns:clamp(320px,32%,640px) minmax(0,1fr)}
 .library,.inspector{min-width:0;min-height:0;display:flex;flex-direction:column}
 .library{border-right:1px solid var(--rule)}
 .filters{gap:8px;padding:26px var(--space) 20px}
@@ -45,7 +47,7 @@ h1{font-size:26px;font-weight:640;letter-spacing:-.9px;flex:1;white-space:nowrap
 .square:hover,.select:hover,.toolbar button:hover,.ident button:hover{background:#f0efea}
 .square[aria-pressed=true],.toolbar button[aria-pressed=true],#category-wrap.filtered{background:#fff0e9;border-color:#eabfae;color:var(--accent)}
 .results{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;padding:3px var(--space) 32px}
-#cards{display:grid;gap:23px clamp(12px,1.15vw,24px);grid-template-columns:repeat(3,minmax(0,1fr))}
+#cards{display:grid;gap:23px clamp(12px,1.15vw,24px);grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{display:block;width:100%;min-width:0;text-align:left;align-self:start;border-radius:10px}
 .thumb{display:block;position:relative;overflow:hidden;aspect-ratio:1.09;background:#e0ddd9;border-radius:11px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s ease}
@@ -70,6 +72,7 @@ canvas:active{cursor:grabbing}
 #poster{object-fit:contain;background:#dfdcd8}
 #stage.loading canvas,#stage.failed canvas{visibility:hidden}
 #stage:is(.failed,.loading) :is(.toolbar,#view-wrap){visibility:hidden}
+.views{display:flex;gap:8px;min-width:0}
 .topline,.toolbar,#status{position:absolute}
 .topline{inset:22px 24px auto;justify-content:space-between;pointer-events:none}
 .topline>*{pointer-events:auto}
@@ -97,35 +100,41 @@ h2{font-size:clamp(25px,2.2vw,40px);letter-spacing:-.04em;line-height:1.12;font-
 .stats>span{gap:6px}
 .stats svg{width:16px}
 .stats a{text-decoration:underline;text-underline-offset:3px;margin-left:auto}
-.actions{margin-top:24px;gap:12px}
-.actions>*{height:49px;border-radius:10px}
-#detail-wrap{font-size:14px;gap:24px;padding:0 16px}
-#get{flex:1;background:var(--accent);color:white;font-size:15px;font-weight:600}
-#get small{font-size:12px;font-weight:450;color:#ffe8df;margin-left:4px}
-#get:hover{background:#a73419}
+#detail-wrap{min-width:0}
+#get{background:var(--accent);color:white;font-weight:600;border-radius:9px;gap:8px}
+nav #get{height:40px;padding:0 16px}
+article #get{display:flex;width:100%;height:46px;margin-top:16px;font-size:14px}
+#get small{font-size:12px;font-weight:450;color:#ffe8df;margin-left:2px}
+#get:hover,nav #get:hover{background:#a73419;color:white}
 #get[aria-disabled=true]{opacity:.6;cursor:wait}
 #toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:9px;background:#27241f;color:white;z-index:4;font-size:14px}
 .expanded .inspector{position:fixed;inset:0;z-index:2}
 .expanded article{display:none}
-@media(min-width:1660px){#cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1800px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* A narrow library puts the title above the filters, so the category menu keeps its label. */
+@media(min-width:761px) and (max-width:1400px){
+  .filters{flex-wrap:wrap;row-gap:12px}
+  .filters h1{flex-basis:100%}
+  #category-wrap{flex:1 1 auto;max-width:none;justify-content:space-between}
+}
 @media(max-width:1120px){
-  main{grid-template-columns:45% 55%}
-  #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{gap:6px 12px;font-size:12px}
   h1{font-size:23px}
-  #detail-wrap{gap:10px;padding:0 12px}
   .filters{gap:6px}
+  nav{gap:16px}
+  .github{padding-left:16px}
+  nav #get small{display:none}
 }
 @media(max-width:900px){
   #total,.stats a{display:none}
-  #get small{display:none}
+  nav #get>span>span,#saved>span:first-of-type{display:none}
   .filters h1{font-size:21px}
   .filters{padding:16px}
   #category-wrap{font-size:12px;gap:3px}
 }
 @media(max-height:740px){
   :root{--bar:62px}
-  .actions{margin-top:16px}
+  article #get{margin-top:12px}
   article{padding-block:10px 16px}
   .toolbar{bottom:12px}
   .topline{top:12px}
@@ -133,8 +142,8 @@ h2{font-size:clamp(25px,2.2vw,40px);letter-spacing:-.04em;line-height:1.12;font-
 @media(max-width:760px){
   :root{--space:16px;--bar:117px}
   header{flex-wrap:wrap;gap:0;padding:7px var(--space) 10px}
-  .brand{font-size:21px;gap:6px}
-  .brand img{width:29px;height:29px}
+  .brand{font-size:21px}
+  .brand img{width:29px;height:29px;margin-right:6px}
   nav{gap:12px;font-size:13px}
   .github{padding-left:12px}
   #saved span,.search kbd{display:none}
@@ -153,9 +162,6 @@ h2{font-size:clamp(25px,2.2vw,40px);letter-spacing:-.04em;line-height:1.12;font-
   .topline{inset:14px 14px auto}
   .stats{font-size:12px;gap:6px 10px}
   .toolbar{bottom:14px}
-  .actions{margin-top:18px;gap:8px}
-  #get{font-size:14px;gap:6px}
-  #detail-wrap{font-size:13px;gap:6px;padding:0 10px}
   article{padding:12px var(--space) max(20px,env(safe-area-inset-bottom))}
   #category-wrap{max-width:38%}
 }
@@ -166,8 +172,7 @@ h2{font-size:clamp(25px,2.2vw,40px);letter-spacing:-.04em;line-height:1.12;font-
   .open article{width:44%;overflow:auto}
   .open .stats{font-size:11px}
   .open h2{font-size:20px}
-  .open .actions{flex-direction:column;align-items:stretch}
-  .open .actions>*{min-height:38px;height:38px}
+  .open article #get{height:38px;margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
 .thumb svg[hidden]{display:none!important}
