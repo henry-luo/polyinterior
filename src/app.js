@@ -99,7 +99,7 @@ function updateMotion() {
 }
 
 function updateTitle() {
-  document.title = model.title + ' — Polyinterior'
+  document.title = model.title + ' — PolyInterior'
   $('h2').textContent = model.title
   $('#group').textContent = model.category
   $('#number').textContent = '#' + String(model.number).padStart(4, '0')
@@ -208,7 +208,7 @@ function closeOverlay() {
   $('.library').inert = false
   $('header').inert = false
   cards.querySelector('[aria-current]')?.focus({preventScroll:true})
-  if (mobile.matches) document.title = 'Polyinterior — 3D model library'
+  if (mobile.matches) document.title = 'PolyInterior — 3D model library'
 }
 
 function route() {

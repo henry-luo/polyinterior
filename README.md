@@ -1,11 +1,80 @@
-# Polyinterior
+# PolyInterior
 
 [**Open the 3D library**](https://henry-luo.github.io/polyinterior/) · [Download the collection](https://github.com/henry-luo/polyinterior/releases/latest) · [MIT license](LICENSE)
 
 Explore 1,001 interior objects in 101 categories, from furniture and lighting to musical instruments and writing tools. Each has three levels of detail and a physical scale in metres. 66 objects include an animation.
 
-[![Chesterfield sofa](previews/chesterfield.webp)](https://henry-luo.github.io/polyinterior/#chesterfield) [![Horn gramophone](previews/gramophone.webp)](https://henry-luo.github.io/polyinterior/#gramophone)
-[![Mushroom lamp](previews/mushroom.webp)](https://henry-luo.github.io/polyinterior/#mushroom) [![Chinese ginger jar](previews/ginger.webp)](https://henry-luo.github.io/polyinterior/#ginger)
+<p>
+<a href="https://henry-luo.github.io/polyinterior/#chesterfield"><img src="previews/chesterfield.webp" alt="Chesterfield sofa" title="Chesterfield sofa" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#gramophone"><img src="previews/gramophone.webp" alt="Horn gramophone" title="Horn gramophone" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#mushroom"><img src="previews/mushroom.webp" alt="Mushroom lamp" title="Mushroom lamp" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#ginger"><img src="previews/ginger.webp" alt="Chinese blue-and-white ginger jar" title="Chinese blue-and-white ginger jar" width="24%"></a>
+<br>
+<a href="https://henry-luo.github.io/polyinterior/#rotary"><img src="previews/rotary.webp" alt="Rotary dial telephone" title="Rotary dial telephone" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#krater"><img src="previews/krater.webp" alt="Greek volute krater" title="Greek volute krater" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#twin-reflex"><img src="previews/twin-reflex.webp" alt="Twin lens reflex camera" title="Twin lens reflex camera" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#sneakers"><img src="previews/sneakers.webp" alt="Low top canvas sneakers" title="Low top canvas sneakers" width="24%"></a>
+</p>
+
+## In motion
+
+Eight of the 66 animated objects, captured from the 3D viewer. Open one and press play to run its animation in the browser.
+
+<p>
+<a href="https://henry-luo.github.io/polyinterior/#newton"><img src="docs/images/newton.webp" alt="Newton’s cradle" title="Newton’s cradle" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#metronome"><img src="docs/images/metronome.webp" alt="Antique pyramid metronome" title="Antique pyramid metronome" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#fan"><img src="docs/images/fan.webp" alt="Caged desk fan" title="Caged desk fan" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#book-chest"><img src="docs/images/book-chest.webp" alt="Chinese portable scholar book chest" title="Chinese portable scholar book chest" width="24%"></a>
+<br>
+<a href="https://henry-luo.github.io/polyinterior/#barber-pole"><img src="docs/images/barber-pole.webp" alt="Rotating barber pole" title="Rotating barber pole" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#mobile"><img src="docs/images/mobile.webp" alt="Hanging geometric mobile" title="Hanging geometric mobile" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#guillotine"><img src="docs/images/guillotine.webp" alt="Guillotine paper trimmer" title="Guillotine paper trimmer" width="24%"></a>
+<a href="https://henry-luo.github.io/polyinterior/#pendulum"><img src="docs/images/pendulum.webp" alt="Simple pendulum stand" title="Simple pendulum stand" width="24%"></a>
+</p>
+
+## All 1,000 objects
+
+The first 1,000 objects form ten collections of 100. Each row of a sheet is one category of ten objects, in catalog order.
+
+**Collection 1** · Chairs · Lounge · Tables · Storage · Bedroom and hall · Lighting · Accents · Cookware · Tableware · Equipment
+
+![Collection 1: Chairs, Lounge, Tables, Storage, Bedroom and hall, Lighting, Accents, Cookware, Tableware, Equipment](docs/images/collection-1.webp)
+
+**Collection 2** · Beds · Soft furnishings · Drapes and rugs · Bath · Cooking · Baking · Food prep · Hand tools · Workshop · Appliances
+
+![Collection 2: Beds, Soft furnishings, Drapes and rugs, Bath, Cooking, Baking, Food prep, Hand tools, Workshop, Appliances](docs/images/collection-2.webp)
+
+**Collection 3** · Wardrobes · Windows · Doors · Partitions · Ceiling lights · Wall lights · Floor care · Cleaning tools · Stools · Home decor
+
+![Collection 3: Wardrobes, Windows, Doors, Partitions, Ceiling lights, Wall lights, Floor care, Cleaning tools, Stools, Home decor](docs/images/collection-3.webp)
+
+**Collection 4** · Office desks · Office seating · Filing · Presentation · Computers · Peripherals · Print room · Desk tools · Stationery · Desk organisers
+
+![Collection 4: Office desks, Office seating, Filing, Presentation, Computers, Peripherals, Print room, Desk tools, Stationery, Desk organisers](docs/images/collection-4.webp)
+
+**Collection 5** · Antiquity · Roman villa · Medieval hall · Hearth · Georgian rooms · Victorian home · Antique study · Art Deco · Vintage audio · Retro living
+
+![Collection 5: Antiquity, Roman villa, Medieval hall, Hearth, Georgian rooms, Victorian home, Antique study, Art Deco, Vintage audio, Retro living](docs/images/collection-5.webp)
+
+**Collection 6** · China · Japan · Korea · Southeast Asia · South Asia · West Asia · North Africa · West Africa · East and South Africa · Americas
+
+![Collection 6: China, Japan, Korea, Southeast Asia, South Asia, West Asia, North Africa, West Africa, East and South Africa, Americas](docs/images/collection-6.webp)
+
+**Collection 7** · Strength training · Yoga and fitness · Games room · Playroom · Pet care · Painting studio · Needlecraft · Hair salon · Laboratory · Photography studio
+
+![Collection 7: Strength training, Yoga and fitness, Games room, Playroom, Pet care, Painting studio, Needlecraft, Hair salon, Laboratory, Photography studio](docs/images/collection-7.webp)
+
+**Collection 8** · Classroom furniture · School supplies · Early mathematics · Geometry and drafting · Physics classroom · Music classroom · Drawing studio · Printmaking · Pottery studio · Sculpture studio
+
+![Collection 8: Classroom furniture, School supplies, Early mathematics, Geometry and drafting, Physics classroom, Music classroom, Drawing studio, Printmaking, Pottery studio, Sculpture studio](docs/images/collection-8.webp)
+
+**Collection 9** · Writing instruments · Paper and post · Binding and correction · Historical writing · Plucked strings · Bowed and Asian strings · Winds and brass · Early music · World percussion · Keys and electronics
+
+![Collection 9: Writing instruments, Paper and post, Binding and correction, Historical writing, Plucked strings, Bowed and Asian strings, Winds and brass, Early music, World percussion, Keys and electronics](docs/images/collection-9.webp)
+
+**Collection 10** · Chinese brushes · Ink and inkstones · Xuan paper and scrolls · Scholar accessories · Chinese study furniture · Folded clothing · Wardrobe accessories · Footwear · Bags and travel · Everyday carry
+
+![Collection 10: Chinese brushes, Ink and inkstones, Xuan paper and scrolls, Scholar accessories, Chinese study furniture, Folded clothing, Wardrobe accessories, Footwear, Bags and travel, Everyday carry](docs/images/collection-10.webp)
 
 ## Coming Soon
 
@@ -52,8 +121,8 @@ npm run test:browser
 
 The build bundles [src/viewer.js](src/viewer.js) as `viewer.min.js`. The asset test checks the inventory and validates all standalone exports with the Khronos glTF Validator. The browser test exercises desktop and mobile layouts in headless Chrome. Set `BASE_URL` to test another deployment.
 
-Maintainers with a Homer checkout can regenerate the asset pack with `python3 tools/import.py /path/to/Homer` using Python 3 and cwebp. The import verifies the original GLB hashes, copies only the referenced maps, and extracts one three-quarter view from each studio sheet. Build the standalone archive with `./tools/release.sh` using Node.js, tar, shasum and zstd.
+Maintainers with a Homer checkout can regenerate the asset pack with `python3 tools/import.py /path/to/Homer` using Python 3 and cwebp. The import verifies the original GLB hashes, copies only the referenced maps, and extracts one three-quarter view from each studio sheet. Build the standalone archive with `./tools/release.sh` using Node.js, tar, shasum and zstd. Rebuild the README's animated previews and collection sheets in `docs/images/` with `node tools/gallery.mjs` after `npm ci`, using Chrome, img2webp and cwebp.
 
 ## Credits and license
 
-Henry Luo releases the original Homer Interior models, textures, renders and Polyinterior code under the [MIT License](LICENSE). Include the copyright and license notice when redistributing the assets. The models are original interpretations of real objects. Reference photographs and third-party product artwork are excluded. The viewer includes [three.js](https://threejs.org/) under its [MIT license](THREE-LICENSE.txt).
+Henry Luo releases the original Homer Interior models, textures, renders and PolyInterior code under the [MIT License](LICENSE). Include the copyright and license notice when redistributing the assets. The models are original interpretations of real objects. Reference photographs and third-party product artwork are excluded. The viewer includes [three.js](https://threejs.org/) under its [MIT license](THREE-LICENSE.txt).
